@@ -1,1388 +1,1371 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>T.I.G.A. — Türkische Internationale Gemeinschaft Aachen</title>
-<meta name="description" content="T.I.G.A. — akkreditierte internationale Studierenden-Community der RWTH Aachen. Radtouren, Wanderungen, Konferenzen und Austausch." />
+<title>T.I.G.A. Aachen — Türkisch-International Gemeinschaft</title>
+<meta name="description" content="Türkisch-International Gemeinschaft Aachen — an accredited student community at RWTH Aachen. Hikes, picnics, seminars and quiet, steady exchange." />
+<meta name="theme-color" content="#F5F7FA" />
 
 <!--
 ================================================================================
-  T.I.G.A. AACHEN — CINEMATIC LANDING PAGE
+  T.I.G.A. AACHEN — "TRUSTWORTHY & CALM"
   Single self-contained file: HTML + <style> + <script>.
 
-  STRUCTURE
-    ACT 1 (B.M. — Before Medallion)   : Hero → Credibility Strip → Split Teaser
-    THE TRANSITION                    : Pinned logo drop → slot into the corner
-    ACT 2 (A.M. — After Medallion)    : Conferences → Dual Pillar → Trust → CTA
+  DESIGN SYSTEM
+    Philosophy .... Trustworthy & Calm. Nothing shouts. Everything holds still.
+    Colour ........ Monochromatic navy/blue-grey scale + a single accent.
+                    Brand red (#FF0000) is used as an ACCENT ONLY — hairlines,
+                    nodes, active states, the logo. Calm comes from restraint.
+    Type .......... Merriweather (serif, display) + Source Sans 3 (sans, UI/body)
+                    Major Third scale (×1.25), stable weights, generous leading.
+    Shape ......... Softened pill — 8px radius everywhere + subtle drop shadows.
+    Grid .......... Golden grid (1.618 : 1), centered, structured horizontal bands.
+    Motion ........ Smooth & calm. Slow parallax, fade-ups. Reduced-motion safe.
+    Imagery ....... Abstract 3D vectors & geometric shapes (all inline SVG).
+    Navigation .... Hub & Spoke, hidden behind a hamburger.
 
-  No Three.js, no WebGL, no 3D. The transition is the flat logo moving.
+  SECTION ORDER (narrative)
+    Hero → Trust strip → Story → Journal / Timeline → Immersive media
+    → Activities → Join → Footer
 
-  PALETTE — black / white / red only
-    #E20000  brand red   (taken straight from the logo)
-    #8C0B0E  deep red    (shadow red from the logo)
-    #FDFDFD  paper white
-    #0A0A0A  ink black   (+ pure #000 for the deepest layers)
-    #B3B3B3  ash grey    (secondary text only — a tint of white, not a colour)
+  ASSETS
+    assets/tiga-logo.svg   the uploaded logo, white plate stripped
+    assets/tiga-logo-original.svg   untouched original
 
-  ASSETS — both real files are wired up already:
-    assets/tiga-logo.svg   → hero logo (white background rect stripped out so it
-                             sits on dark; the untouched file is kept next to it
-                             as tiga-logo-original.svg)
-                           It is also the logo used in the transition and as
-                           the footer watermark — one file, three places.
-  assets/medallion.glb is no longer used by the page. The file is left in the
-  folder in case you want a 3D version back later.
-  Photos are still coloured placeholder divs — search [ASSET] for every swap point.
+  Search [CONTENT] for every placeholder fact, date, number and address that
+  should be replaced with real T.I.G.A. data before the site goes live.
 ================================================================================
 -->
 
-<!-- ── Fonts ─────────────────────────────────────────────────────────────── -->
+<link rel="icon" href="assets/tiga-logo.svg" type="image/svg+xml" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
-
-<!-- ── Font Awesome (icons) ──────────────────────────────────────────────── -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-<!-- ── Tailwind CSS (Play CDN) ───────────────────────────────────────────── -->
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-  // Brand palette as Tailwind utilities: bg-brand, text-paper, border-ink …
-  tailwind.config = {
-    theme: {
-      extend: {
-        colors: {
-          brand: '#E20000',   // the red
-          blood: '#8C0B0E',   // deep red
-          paper: '#FDFDFD',   // white
-          ink:   '#0A0A0A',   // black
-          ash:   '#B3B3B3',   // grey (a tint of white, for secondary text)
-        },
-        fontFamily: {
-          display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
-          body:    ['Inter', 'system-ui', 'sans-serif'],
-        },
-      },
-    },
-  };
-</script>
-
-<!-- ── GSAP + ScrollTrigger ──────────────────────────────────────────────── -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-
-<!--
-  EARLY CONFIG — read once, used by the main script at the bottom.
-  There is no Three.js and no WebGL on this page: the transition uses the flat
-  logo, so every device runs exactly the same code path.
--->
-<script>
-  window.TIGA = {
-    isMobile: window.innerWidth < 768,
-    reduced:  window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  };
-</script>
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet" />
 
 <style>
-/* ==========================================================================
-   1. TOKENS & BASE
-   ========================================================================== */
-:root {
-  --brand: #E20000;
-  --blood: #8C0B0E;
-  --paper: #FDFDFD;
-  --ink:   #0A0A0A;
-  --ash:   #B3B3B3;
+/* ═══════════════════════════════════════════════════════════════════════════
+   1. TOKENS
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root{
+  /* — Monochromatic navy scale (the whole palette is one hue, 218°) — */
+  --ink:        #0F1B2D;   /* deepest navy — display type            */
+  --ink-2:      #1B2C43;   /* body headings                          */
+  --slate:      #3E5474;   /* body copy                              */
+  --muted:      #6C7F99;   /* secondary copy, meta                   */
+  --quiet:      #93A3B8;   /* labels, captions                       */
+  --line:       #DCE4EE;   /* hairlines                              */
+  --line-soft:  #EAEFF5;   /* faint hairlines                        */
+  --paper:      #F4F7FA;   /* page ground                            */
+  --paper-2:    #FFFFFF;   /* raised surfaces                        */
+  --paper-3:    #EDF2F8;   /* sunken bands                           */
+  --navy-deep:  #0B1626;   /* immersive band                         */
+  --navy-mid:   #16273D;
 
-  --medallion-box: 720px; /* logical size of the medallion stage */
-  --slot-inset-x: 104px;  /* where the medallion parks, from the left  */
-  --slot-inset-y: 78px;   /* ...and from the top                       */
-}
+  /* — The single accent — */
+  --brand:      #FF0000;
+  --brand-ink:  #C60E11;   /* accent for text (passes contrast)      */
+  --brand-soft: rgba(255,0,0,.10);
 
-* { box-sizing: border-box; }
+  /* — Type: Major Third (×1.25), 17px base — */
+  --t--2: 0.64rem;   /* 10.9 */
+  --t--1: 0.80rem;   /* 13.6 */
+  --t-0:  1.00rem;   /* 17   */
+  --t-1:  1.25rem;   /* 21.3 */
+  --t-2:  1.5625rem; /* 26.6 */
+  --t-3:  1.9531rem; /* 33.2 */
+  --t-4:  2.4414rem; /* 41.5 */
+  --t-5:  3.0518rem; /* 51.9 */
+  --t-6:  3.8147rem; /* 64.8 */
 
-html { scroll-behavior: auto; } /* GSAP drives the scroll feel, not the browser */
+  --serif: "Merriweather", Georgia, "Times New Roman", serif;
+  --sans:  "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: Inter, system-ui, sans-serif;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-}
+  /* — Shape: soften pill — */
+  --r:      8px;
+  --r-lg:   8px;
+  --r-pill: 999px;
 
-h1, h2, h3, .font-display { font-family: 'Space Grotesk', system-ui, sans-serif; }
+  /* — Subtle drop shadows only — */
+  --sh-1: 0 1px 2px rgba(15,27,45,.04), 0 2px 6px rgba(15,27,45,.04);
+  --sh-2: 0 1px 2px rgba(15,27,45,.05), 0 10px 24px rgba(15,27,45,.06);
+  --sh-3: 0 2px 4px rgba(15,27,45,.05), 0 20px 48px rgba(15,27,45,.08);
 
-::selection { background: var(--brand); color: var(--paper); }
+  /* — Golden grid —
+     NB: a unit cannot be appended to a var(), so the track list is its own
+     token. --phi stays for calc() maths, where it is unitless and legal. */
+  --phi: 1.618;
+  --gold-cols: 1.618fr 1fr;
+  --measure: 1160px;   /* container                                  */
+  --gut: clamp(24px, 4vw, 56px);
 
-.eyebrow {
-  font-size: .72rem;
-  letter-spacing: .32em;
-  text-transform: uppercase;
-  font-weight: 600;
-}
+  /* — Structured horizontal bands — */
+  --band: clamp(88px, 11vw, 156px);
 
-/* ==========================================================================
-   2. ACT 1 — SHARED BACKGROUND LAYER
-   One fixed layer behind all of Act 1. It starts as warm white charged with
-   red and is scrubbed to a cold, clinical white as the user reaches the
-   teaser — the same warm→cold shift as before, moved into the light theme.
-   ========================================================================== */
-#bm-bg {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(80% 60% at 22% 18%, rgba(226, 0, 0, .22), transparent 62%),
-    radial-gradient(70% 70% at 82% 78%, rgba(226, 0, 0, .14), transparent 60%),
-    linear-gradient(160deg, #FFF3F2 0%, #FDFDFD 48%, #F2F2F3 100%);
-  background-size: 180% 180%, 180% 180%, 100% 100%;
-  animation: bgDrift 26s ease-in-out infinite alternate;
-}
-/* The cold overlay that fades in across the split-screen teaser */
-#bm-bg-cool {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0;
-  background:
-    radial-gradient(90% 70% at 50% 120%, rgba(226, 0, 0, .06), transparent 60%),
-    linear-gradient(180deg, #FDFDFD 0%, #F5F6F7 55%, #ECEDEF 100%);
-}
-@keyframes bgDrift {
-  0%   { background-position: 0% 20%, 100% 80%, 0 0; }
-  50%  { background-position: 60% 80%, 40% 20%, 0 0; }
-  100% { background-position: 100% 30%, 0% 60%, 0 0; }
+  /* — Calm easing — */
+  --ease: cubic-bezier(.22,.61,.36,1);
+  --slow: .9s;
 }
 
-/* Grain overlay — keeps the flat gradients from looking like plastic */
-.grain::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: .07;                 /* subtle on a light page — .16 read as dirt */
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+/* ═══════════════════════════════════════════════════════════════════════════
+   2. RESET & BASE
+   ═══════════════════════════════════════════════════════════════════════════ */
+*,*::before,*::after{ box-sizing:border-box; }
+html{ font-size:17px; -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--slate);
+  font-family:var(--sans);
+  font-size:var(--t-0);
+  font-weight:400;
+  line-height:1.72;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  overflow-x:hidden;
+}
+body.is-locked{ overflow:hidden; }
+
+h1,h2,h3,h4{ font-family:var(--serif); color:var(--ink); font-weight:400; margin:0; letter-spacing:-.01em; }
+h1{ font-size:clamp(var(--t-4), 5.2vw, var(--t-6)); line-height:1.14; letter-spacing:-.022em; }
+h2{ font-size:clamp(var(--t-3), 3.6vw, var(--t-5)); line-height:1.2;  letter-spacing:-.018em; }
+h3{ font-size:var(--t-2); line-height:1.3; }
+h4{ font-size:var(--t-1); line-height:1.4; }
+p{ margin:0 0 1.1em; }
+p:last-child{ margin-bottom:0; }
+a{ color:inherit; text-decoration:none; }
+img,svg{ display:block; max-width:100%; }
+::selection{ background:var(--brand-soft); color:var(--ink); }
+
+:focus-visible{
+  outline:2px solid var(--brand);
+  outline-offset:3px;
+  border-radius:4px;
 }
 
-.act1 { position: relative; z-index: 1; }
+/* ═══════════════════════════════════════════════════════════════════════════
+   3. LAYOUT — golden grid, centered, horizontal bands
+   ═══════════════════════════════════════════════════════════════════════════ */
+.wrap{ width:100%; max-width:var(--measure); margin-inline:auto; padding-inline:var(--gut); }
 
-/* ==========================================================================
-   3. HERO
-   ========================================================================== */
-#hero { position: relative; overflow: hidden; }
+.band{ position:relative; padding-block:var(--band); }
+.band--tight{ padding-block:calc(var(--band) * .62); }
+.band--rule{ border-top:1px solid var(--line-soft); }
+.band--sunken{ background:var(--paper-3); }
 
-/* Kinetic type: each letter is its own span so GSAP can stagger them */
-.kinetic { display: flex; justify-content: center; gap: .02em; flex-wrap: wrap; }
-.kinetic span {
-  display: inline-block;
-  will-change: transform, opacity;
-  text-shadow: 0 18px 50px rgba(10, 10, 10, .12);
-}
+/* the golden split: 1.618fr / 1fr */
+.gold{ display:grid; grid-template-columns:var(--gold-cols); gap:clamp(32px,6vw,88px); align-items:start; }
+.gold--center{ align-items:center; }
+@media (max-width:900px){ .gold{ grid-template-columns:1fr; gap:48px; } }
 
-.hero-title {
-  font-size: clamp(3.4rem, 15vw, 12rem);
-  line-height: .88;
-  font-weight: 700;
-  letter-spacing: -.02em;
-}
+/* centered narrative column, golden-derived measure */
+.narrow{ max-width:calc(var(--measure) / var(--phi)); margin-inline:auto; }
+.narrow--center{ text-align:center; }
 
-/* Pulsing "scroll to unlock" chevron */
-.scroll-cue { animation: cueFloat 2.2s ease-in-out infinite; }
-.scroll-cue .ring {
-  position: absolute;
-  inset: -14px;
-  border: 1px solid rgba(226, 0, 0, .75);
-  border-radius: 999px;
-  animation: cueRing 2.2s ease-out infinite;
+/* ═══════════════════════════════════════════════════════════════════════════
+   4. TYPOGRAPHIC PARTS
+   ═══════════════════════════════════════════════════════════════════════════ */
+.kicker{
+  display:inline-flex; align-items:center; gap:.6em;
+  font-size:var(--t--1); font-weight:600; letter-spacing:.16em; text-transform:uppercase;
+  color:var(--quiet); margin:0 0 1.4rem;
 }
-@keyframes cueFloat {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(10px); }
+.kicker::before{
+  content:""; width:22px; height:1px; background:var(--brand); opacity:.8;
 }
-@keyframes cueRing {
-  0%   { transform: scale(.7); opacity: .9; }
-  100% { transform: scale(1.6); opacity: 0; }
-}
+.narrow--center .kicker{ justify-content:center; }
 
-/* ==========================================================================
-   4. CREDIBILITY STRIP (sliding glass ribbon on red)
-   ========================================================================== */
-#credibility { background: var(--brand); }
-.marquee { display: flex; width: max-content; animation: marquee 32s linear infinite; }
-.marquee:hover { animation-play-state: paused; }
-@keyframes marquee { to { transform: translateX(-50%); } }
-
-.glass-chip {
-  background: rgba(0, 0, 0, .22);
-  border: 1px solid rgba(253, 253, 253, .3);
-  backdrop-filter: blur(14px) saturate(120%);
-  -webkit-backdrop-filter: blur(14px) saturate(120%);
-  box-shadow: inset 0 1px 0 rgba(253, 253, 253, .25), 0 10px 30px rgba(0, 0, 0, .3);
+.lede{
+  font-size:clamp(var(--t-0), 1.6vw, var(--t-1));
+  line-height:1.72; color:var(--slate); font-weight:300;
 }
-/* Same chip, used on the light page background instead of on red */
-.glass-chip-light {
-  background: rgba(255, 255, 255, .7);
-  border: 1px solid rgba(10, 10, 10, .1);
-  box-shadow: 0 6px 20px rgba(10, 10, 10, .06);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+.dek{ color:var(--muted); }
+
+.serif-quote{
+  font-family:var(--serif); font-weight:300; font-style:italic;
+  font-size:clamp(var(--t-2), 3vw, var(--t-4));
+  line-height:1.42; letter-spacing:-.01em;
 }
 
-/* ==========================================================================
-   5. SPLIT TEASER — placeholder collage tiles
-   ========================================================================== */
-.collage-tile {
-  position: relative;
-  border-radius: 18px;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-  box-shadow: 0 18px 44px rgba(10, 10, 10, .16);
-  transition: transform .5s cubic-bezier(.2, .8, .2, 1);
+.hair{ height:1px; background:var(--line); border:0; margin:0; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   5. BUTTONS — softened pill, subtle shadow
+   ═══════════════════════════════════════════════════════════════════════════ */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:.65em;
+  font-family:var(--sans); font-size:var(--t-0); font-weight:600; letter-spacing:.005em;
+  padding:.82em 1.5em; border-radius:var(--r); border:1px solid transparent;
+  cursor:pointer; transition:transform .5s var(--ease), box-shadow .5s var(--ease),
+                            background-color .4s var(--ease), color .4s var(--ease),
+                            border-color .4s var(--ease);
+  will-change:transform;
 }
-.collage-tile:hover { transform: translateY(-8px) scale(1.02); }
-.collage-tile i { font-size: 2.2rem; }
-.collage-tile .tag {
-  position: absolute;
-  left: 12px;
-  bottom: 10px;
-  font-size: .68rem;
-  letter-spacing: .18em;
-  text-transform: uppercase;
-  opacity: .85;
+.btn:hover{ transform:translateY(-2px); }
+.btn:active{ transform:translateY(0); }
+.btn--primary{ background:var(--ink); color:#fff; box-shadow:var(--sh-2); }
+.btn--primary:hover{ background:var(--ink-2); box-shadow:var(--sh-3); }
+.btn--ghost{ background:var(--paper-2); color:var(--ink); border-color:var(--line); box-shadow:var(--sh-1); }
+.btn--ghost:hover{ border-color:#C9D5E3; box-shadow:var(--sh-2); }
+.btn--onDark{ background:rgba(255,255,255,.06); color:#EAF0F8; border-color:rgba(255,255,255,.18); backdrop-filter:blur(4px); }
+.btn--onDark:hover{ background:rgba(255,255,255,.12); }
+.btn__dot{ width:6px; height:6px; border-radius:var(--r-pill); background:var(--brand); flex:none; }
+
+.link-quiet{
+  display:inline-flex; align-items:center; gap:.5em;
+  font-weight:600; color:var(--ink); font-size:var(--t-0);
+  border-bottom:1px solid var(--line); padding-bottom:2px;
+  transition:border-color .4s var(--ease), color .4s var(--ease);
+}
+.link-quiet:hover{ border-color:var(--brand); color:var(--brand-ink); }
+.link-quiet svg{ transition:transform .5s var(--ease); }
+.link-quiet:hover svg{ transform:translateX(4px); }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   6. HEADER (hub) + HUB & SPOKE OVERLAY
+   ═══════════════════════════════════════════════════════════════════════════ */
+.hdr{
+  position:fixed; inset:0 0 auto 0; z-index:80;
+  padding-block:18px;
+  transition:background-color .6s var(--ease), box-shadow .6s var(--ease),
+             border-color .6s var(--ease), padding .6s var(--ease);
+  border-bottom:1px solid transparent;
+}
+.hdr.is-stuck{
+  background:rgba(244,247,250,.86);
+  backdrop-filter:saturate(160%) blur(12px);
+  border-bottom-color:var(--line-soft);
+  box-shadow:0 1px 2px rgba(15,27,45,.03);
+  padding-block:11px;
+}
+.hdr__in{ display:flex; align-items:center; justify-content:space-between; gap:24px; }
+
+.brand{ display:flex; align-items:center; gap:13px; }
+.brand__mark{ width:38px; height:38px; object-fit:contain; flex:none; }
+.brand__txt{ display:flex; flex-direction:column; line-height:1.05; }
+.brand__name{ font-family:var(--serif); font-size:var(--t-0); color:var(--ink); letter-spacing:.06em; }
+.brand__sub{ font-size:var(--t--2); letter-spacing:.19em; text-transform:uppercase; color:var(--quiet); font-weight:600; margin-top:3px; }
+
+/* hamburger — the only visible navigation control */
+.hub-btn{
+  display:inline-flex; align-items:center; gap:.85em;
+  background:var(--paper-2); border:1px solid var(--line); border-radius:var(--r);
+  padding:.6em 1.05em .6em 1.15em; cursor:pointer; box-shadow:var(--sh-1);
+  font-family:var(--sans); font-size:var(--t--1); font-weight:600;
+  letter-spacing:.15em; text-transform:uppercase; color:var(--ink);
+  transition:box-shadow .5s var(--ease), border-color .5s var(--ease), transform .5s var(--ease);
+}
+.hub-btn:hover{ box-shadow:var(--sh-2); border-color:#C9D5E3; transform:translateY(-1px); }
+.hub-btn__bars{ display:grid; gap:4px; width:18px; }
+.hub-btn__bars i{ display:block; height:1.5px; background:var(--ink); border-radius:2px; transition:transform .5s var(--ease), opacity .4s var(--ease), width .5s var(--ease); }
+.hub-btn__bars i:nth-child(1){ width:18px; }
+.hub-btn__bars i:nth-child(2){ width:13px; }
+.hub-btn__bars i:nth-child(3){ width:18px; }
+
+/* — the overlay — */
+.hub{
+  position:fixed; inset:0; z-index:90;
+  display:grid; place-items:center;
+  background:radial-gradient(120% 90% at 50% 42%, #FFFFFF 0%, var(--paper) 46%, #E7EDF5 100%);
+  opacity:0; visibility:hidden; pointer-events:none;
+  transition:opacity .7s var(--ease), visibility .7s;
+}
+.hub.is-open{ opacity:1; visibility:visible; pointer-events:auto; }
+
+.hub__close{
+  position:absolute; top:22px; right:max(var(--gut), calc((100vw - var(--measure))/2 + var(--gut)));
+  z-index:3;
+  width:46px; height:46px; display:grid; place-items:center;
+  background:var(--paper-2); border:1px solid var(--line); border-radius:var(--r);
+  box-shadow:var(--sh-1); cursor:pointer; color:var(--ink);
+  transition:box-shadow .5s var(--ease), transform .5s var(--ease), border-color .4s var(--ease);
+}
+.hub__close:hover{ box-shadow:var(--sh-2); transform:rotate(90deg); border-color:#C9D5E3; }
+
+.hub__stage{
+  position:relative;
+  --ring: min(66vh, 560px);
+  width:var(--ring); height:var(--ring);
+  display:grid; place-items:center;
+}
+.hub__lines{
+  position:absolute; inset:0; width:100%; height:100%; overflow:visible;
+}
+.hub__lines line{
+  stroke:var(--line); stroke-width:1;
+  stroke-dasharray:300; stroke-dashoffset:300;
+  transition:stroke-dashoffset 1.2s var(--ease);
+}
+.hub.is-open .hub__lines line{ stroke-dashoffset:0; }
+.hub__lines circle{ fill:none; stroke:var(--line-soft); stroke-width:1; }
+
+/* the hub itself */
+.hub__core{
+  position:relative; z-index:2;
+  width:132px; height:132px; border-radius:var(--r-pill);
+  background:var(--paper-2); border:1px solid var(--line);
+  box-shadow:var(--sh-3);
+  display:grid; place-items:center;
+  transform:scale(.86); opacity:0;
+  transition:transform .8s var(--ease), opacity .6s var(--ease);
+}
+.hub.is-open .hub__core{ transform:scale(1); opacity:1; }
+.hub__core img{ width:78px; height:78px; object-fit:contain; }
+.hub__core::after{
+  content:""; position:absolute; inset:-9px; border-radius:var(--r-pill);
+  border:1px solid var(--brand); opacity:.14;
 }
 
-/* ==========================================================================
-   6. THE TRANSITION SCENE
-   ========================================================================== */
-#transition { position: relative; }
-.scene {
-  position: relative;
-  height: 100vh;
-  width: 100%;
-  overflow: hidden;
-  background: var(--paper);
+/* spokes */
+.spoke{
+  position:absolute; left:50%; top:50%; z-index:2;
+  transform:translate(-50%,-50%) rotate(var(--a)) translateX(calc(var(--ring)/2)) rotate(calc(-1 * var(--a))) scale(.92);
+  opacity:0;
+  transition:opacity .7s var(--ease), transform .8s var(--ease);
+  transition-delay:var(--d, 0s);
 }
+.hub.is-open .spoke{
+  opacity:1;
+  transform:translate(-50%,-50%) rotate(var(--a)) translateX(calc(var(--ring)/2)) rotate(calc(-1 * var(--a))) scale(1);
+}
+.spoke__a{
+  display:flex; flex-direction:column; align-items:center; gap:5px;
+  padding:12px 20px; border-radius:var(--r); white-space:nowrap;
+  background:var(--paper-2); border:1px solid var(--line-soft); box-shadow:var(--sh-1);
+  transition:box-shadow .5s var(--ease), transform .5s var(--ease), border-color .4s var(--ease);
+}
+.spoke__a:hover{ box-shadow:var(--sh-2); transform:translateY(-2px); border-color:#CFDAE7; }
+.spoke__n{ font-size:var(--t--2); font-weight:600; letter-spacing:.2em; color:var(--brand-ink); opacity:.75; }
+.spoke__t{ font-family:var(--serif); font-size:var(--t-1); color:var(--ink); }
+.spoke__d{ font-size:var(--t--1); color:var(--muted); }
 
-/* Layer A — the zooming/blurring backdrop */
-.scene-bg {
-  position: absolute;
-  inset: -8%;
-  background:
-    radial-gradient(120% 90% at 50% 12%, rgba(226, 0, 0, .20), transparent 62%),
-    linear-gradient(160deg, #FFF1F0 0%, #F6F6F7 45%, #E9EAEC 100%);
-  will-change: transform, filter;
+.hub__foot{
+  position:absolute; left:0; right:0; bottom:26px; z-index:2;
+  display:flex; justify-content:center; gap:26px; flex-wrap:wrap;
+  font-size:var(--t--1); color:var(--muted);
 }
+.hub__foot a{ border-bottom:1px solid transparent; transition:border-color .4s var(--ease), color .4s var(--ease); }
+.hub__foot a:hover{ color:var(--ink); border-bottom-color:var(--brand); }
 
-/* Layer B — the two curtains that split apart to reveal Act 2 */
-.curtain {
-  position: absolute;
-  left: 0;
-  width: 100%;
-  height: 50.2%;   /* .2% overlap kills the hairline seam */
-  z-index: 3;
-  will-change: transform;
-  overflow: hidden;
-}
-.curtain-top    { top: 0; }
-.curtain-bottom { bottom: 0; }
-/* Both curtains share one continuous 100vh gradient so the seam is invisible */
-.curtain-inner {
-  position: absolute;
-  left: 0;
-  width: 100%;
-  height: 100vh;
-  background: linear-gradient(165deg, #FFF1F0 0%, #F3F4F5 52%, #E4E5E8 100%);
-}
-.curtain-top    .curtain-inner { top: 0; }
-.curtain-bottom .curtain-inner { bottom: 0; }
-.curtain-edge {
-  position: absolute;
-  left: 0;
-  width: 100%;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--brand), transparent);
-  opacity: .9;
-}
-.curtain-top    .curtain-edge { bottom: 0; }
-.curtain-bottom .curtain-edge { top: 0; }
-
-/* BEAT 3's caption — appears under the medallion once it has turned over */
-#medallion-caption {
-  bottom: 13%;
-  opacity: 0;
-  letter-spacing: .34em;
-  font-size: clamp(.8rem, 2.3vw, 1.7rem);
-  color: var(--ink);
-  text-shadow: 0 4px 26px rgba(253, 253, 253, .9);
-  pointer-events: none;
-}
-
-/* Layer C — what sits behind the curtains: the Act 2 title card */
-.act2-reveal {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  background: var(--paper);
-  color: var(--ink);
-}
-
-/* ==========================================================================
-   7. THE LOGO STAGE
-   A body-level fixed box holding the logo. GSAP animates x / y / scale only
-   (never width or height), which keeps the movement on the compositor.
-   ========================================================================== */
-#medallion-stage {
-  position: fixed;
-  left: 50%;
-  top: 50%;
-  width: var(--medallion-box);
-  height: var(--medallion-box);
-  margin-left: calc(var(--medallion-box) / -2);
-  margin-top:  calc(var(--medallion-box) / -2);
-  z-index: 60;
-  opacity: 0;
-  pointer-events: none;
-  will-change: transform, opacity;
-}
-#medallion-stage img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-  filter: drop-shadow(0 26px 50px rgba(10, 10, 10, .28));
-}
-#medallion-stage.is-slotted { pointer-events: auto; cursor: pointer; }
-
-/* Floating nav that appears next to the parked medallion --------------- */
-#anchor-nav {
-  position: fixed;
-  top: 50px;
-  left: 178px;
-  z-index: 59;
-  opacity: 0;
-  transform: translateX(-12px);
-  pointer-events: none;
-  display: flex;
-  gap: 6px;
-  padding: 7px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, .78);
-  border: 1px solid rgba(10, 10, 10, .1);
-  box-shadow: 0 10px 30px rgba(10, 10, 10, .1);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-}
-#anchor-nav.is-on { pointer-events: auto; }
-#anchor-nav a {
-  font-size: .74rem;
-  letter-spacing: .1em;
-  text-transform: uppercase;
-  font-weight: 600;
-  color: rgba(10, 10, 10, .72);
-  padding: 7px 13px;
-  border-radius: 999px;
-  text-decoration: none;
-  transition: background .25s, color .25s;
-}
-#anchor-nav a:hover { background: var(--brand); color: var(--paper); }
-
-@media (max-width: 767px) {
-  :root { --medallion-box: 360px; --slot-inset-x: 62px; --slot-inset-y: 56px; }
-  #anchor-nav { top: 34px; left: 110px; padding: 5px; }
-  #anchor-nav a { font-size: .62rem; padding: 6px 9px; }
-}
-
-/* ==========================================================================
-   8. ACT 2 — CONFERENCE CAROUSEL
-   ========================================================================== */
-.act2 { position: relative; z-index: 2; background: var(--paper); color: var(--ink); }
-
-.rail {
-  display: flex;
-  gap: 28px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding: 10px 6vw 42px;
-  scrollbar-width: none;
-  perspective: 1600px;
-}
-.rail::-webkit-scrollbar { display: none; }
-
-.conf-card {
-  flex: 0 0 min(430px, 82vw);
-  scroll-snap-align: center;
-  background: var(--paper);
-  border: 1px solid rgba(10, 10, 10, .18);
-  border-radius: 2px;                 /* sharp + clinical, not bubbly */
-  padding: 34px 32px 30px;
-  transform-style: preserve-3d;
-  transition: box-shadow .4s ease, border-color .4s ease;
-  will-change: transform;
-}
-.conf-card:hover {
-  border-color: var(--brand);
-  box-shadow: 0 30px 70px rgba(10, 10, 10, .22);
-}
-.conf-card .idx {
-  font-family: 'Space Grotesk', sans-serif;
-  font-size: 3.4rem;
-  line-height: 1;
-  color: rgba(10, 10, 10, .1);
-  font-weight: 700;
-}
-.btn-anmelden {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: var(--ink);
-  color: var(--paper);
-  padding: 13px 22px;
-  font-weight: 600;
-  font-size: .86rem;
-  letter-spacing: .04em;
-  border: 0;
-  cursor: pointer;
-  transition: background .3s, transform .3s;
-}
-.btn-anmelden:hover { background: var(--brand); transform: translateX(4px); }
-
-.rail-btn {
-  width: 46px; height: 46px;
-  border-radius: 999px;
-  border: 1px solid rgba(10, 10, 10, .25);
-  background: var(--paper);
-  color: var(--ink);
-  cursor: pointer;
-  transition: background .25s, color .25s, border-color .25s;
-}
-.rail-btn:hover { background: var(--brand); border-color: var(--brand); color: var(--paper); }
-
-/* ==========================================================================
-   9. DUAL PILLAR (auto-scrolling timeline + masonry)
-   ========================================================================== */
-.timeline-viewport {
-  position: relative;
-  height: 560px;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
-          mask-image: linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent);
-}
-.timeline-track { will-change: transform; }
-.tl-item {
-  display: flex;
-  gap: 16px;
-  padding: 16px 0 16px 26px;
-  border-left: 2px solid rgba(10, 10, 10, .14);
-  position: relative;
-}
-.tl-item::before {
-  content: '';
-  position: absolute;
-  left: -8px; top: 24px;
-  width: 14px; height: 14px;
-  border-radius: 999px;
-  background: var(--paper);
-  border: 3px solid var(--brand);
-}
-.tl-emoji { font-size: 1.5rem; line-height: 1; filter: grayscale(1) contrast(1.1); }
-
-.masonry { column-count: 3; column-gap: 14px; }
-@media (max-width: 1023px) { .masonry { column-count: 2; } }
-
-.speaker {
-  break-inside: avoid;
-  margin-bottom: 14px;
-  width: 100%;
-  border: 0;
-  padding: 0;
-  cursor: pointer;
-  position: relative;
-  overflow: hidden;
-  border-radius: 2px;
-  background: linear-gradient(150deg, #D6D6D6, #8A8A8A);
-  display: grid;
-  place-items: center;
-  color: rgba(10, 10, 10, .5);
-  transition: filter .35s, transform .35s;
-}
-.speaker:hover { filter: contrast(1.1) brightness(1.06); transform: translateY(-4px); }
-.speaker::after {
-  content: '\f10e';                      /* quote icon */
-  font-family: 'Font Awesome 6 Free';
-  font-weight: 900;
-  position: absolute;
-  right: 10px; bottom: 8px;
-  font-size: .8rem;
-  color: var(--brand);
-  opacity: 0;
-  transition: opacity .3s;
-}
-.speaker:hover::after { opacity: 1; }
-.speaker .nm {
-  position: absolute;
-  left: 0; right: 0; bottom: 0;
-  padding: 10px;
-  font-size: .72rem;
-  font-weight: 600;
-  text-align: left;
-  color: var(--paper);
-  background: linear-gradient(transparent, rgba(10, 10, 10, .88));
-}
-
-/* Quote modal */
-#quote-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  display: none;
-  place-items: center;
-  padding: 24px;
-  background: rgba(10, 10, 10, .42);
-  backdrop-filter: blur(8px);
-}
-#quote-modal.is-open { display: grid; }
-#quote-modal .box {
-  max-width: 620px;
-  background: var(--paper);
-  color: var(--ink);
-  padding: 46px 44px;
-  border-top: 4px solid var(--brand);
-}
-
-/* ==========================================================================
-   10. CTA FOOTER
-   ========================================================================== */
-#cta {
-  position: relative;
-  overflow: hidden;
-  background: linear-gradient(180deg, #FDFDFD 0%, #F4F5F6 48%, #E8E9EC 100%);
-  color: var(--ink);
-  border-top: 1px solid rgba(10, 10, 10, .08);
-}
-.cta-btn {
-  position: relative;
-  overflow: hidden;
-  flex: 1 1 320px;
-  padding: 44px 36px;
-  text-align: left;
-  border: 0;
-  cursor: pointer;
-  font-family: 'Space Grotesk', sans-serif;
-  font-weight: 700;
-  font-size: clamp(1.15rem, 2.2vw, 1.75rem);
-  line-height: 1.2;
-  transition: transform .45s cubic-bezier(.2, .8, .2, 1), box-shadow .45s;
-}
-.cta-btn:hover { transform: translateY(-8px); box-shadow: 0 30px 60px rgba(10, 10, 10, .25); }
-/* Left = red (the active/outdoor route) */
-.cta-red   { background: linear-gradient(135deg, #FF1A1A, #E20000 58%, #8C0B0E); color: var(--paper); }
-/* Right = black (the academic route). White would vanish on a light page. */
-.cta-black { background: linear-gradient(135deg, #2A2A2A, #0A0A0A 58%, #000000); color: var(--paper); }
-
-/* The medallion watermark that stamps the footer */
-#cta-watermark {
-  position: absolute;
-  right: -8%;
-  bottom: -24%;
-  width: min(1180px, 128vw);
-  aspect-ratio: 1;
-  opacity: 0;                 /* GSAP drives this up to .05 */
-  pointer-events: none;
-}
-#cta-watermark img { width: 100%; height: 100%; object-fit: contain; }
-
-/* ==========================================================================
-   11. MISC
-   ========================================================================== */
-.reveal { opacity: 0; transform: translateY(42px); } /* GSAP entrance hook */
-
-.badge-placeholder {
-  width: 168px; height: 168px;
-  border-radius: 999px;
-  display: grid;
-  place-items: center;
-  border: 3px solid var(--ink);
-  color: var(--ink);
-  background: var(--paper);
-  box-shadow: 0 20px 50px rgba(10, 10, 10, .16);
-}
-
-/* Respect the OS-level motion preference everywhere */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: .001ms !important;
+/* mobile: spokes become a calm centered list */
+@media (max-width:880px), (max-height:620px){
+  .hub__stage{ --ring:0px; width:100%; height:auto; display:block; padding:96px var(--gut) 96px; }
+  .hub__lines{ display:none; }
+  .hub__core{ margin:0 auto 34px; width:96px; height:96px; }
+  .hub__core img{ width:56px; height:56px; }
+  .spoke{
+    position:static; transform:translateY(14px); opacity:0;
+    display:block; margin:0 auto 10px; max-width:420px;
   }
+  .hub.is-open .spoke{ transform:none; }
+  .spoke__a{ flex-direction:row; align-items:baseline; justify-content:flex-start; gap:12px; white-space:normal; }
+  .spoke__d{ display:none; }
+  .hub__foot{ position:static; margin-top:30px; }
+  .hub{ place-items:start center; overflow-y:auto; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   7. HERO
+   ═══════════════════════════════════════════════════════════════════════════ */
+.hero{
+  position:relative; overflow:hidden;
+  padding-block:clamp(160px, 20vh, 230px) clamp(72px, 9vw, 120px);
+  background:
+    radial-gradient(90% 62% at 50% 0%, #FFFFFF 0%, rgba(255,255,255,0) 62%),
+    linear-gradient(180deg, var(--paper) 0%, #EEF3F9 100%);
+}
+/* structural cue: the golden grid, drawn as hairlines */
+.hero__grid{
+  position:absolute; inset:0; pointer-events:none; opacity:.55;
+  max-width:var(--measure); margin-inline:auto; padding-inline:var(--gut);
+}
+.hero__grid i{
+  position:absolute; top:0; bottom:0; width:1px;
+  background:linear-gradient(180deg, rgba(220,228,238,0) 0%, var(--line) 22%, var(--line) 78%, rgba(220,228,238,0) 100%);
+}
+.hero__grid i:nth-child(1){ left:38.2%; }
+.hero__grid i:nth-child(2){ left:61.8%; }
+.hero__grid i:nth-child(3){ left:50%; background:linear-gradient(180deg, rgba(255,0,0,0) 0%, rgba(255,0,0,.14) 40%, rgba(255,0,0,0) 100%); }
+
+.hero__art{ position:absolute; inset:0; pointer-events:none; }
+.hero__art svg{ position:absolute; }
+.hero__art .a1{ left:50%; top:8%;  width:min(1240px, 118vw); transform:translateX(-50%); opacity:.9; }
+
+.hero__in{ position:relative; z-index:2; }
+.hero h1 em{ font-style:italic; font-weight:300; color:var(--ink-2); }
+.hero .lede{ margin-top:1.5rem; }
+.hero__cta{ display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin-top:2.4rem; }
+
+.hero__note{
+  margin-top:3.6rem; display:inline-flex; align-items:center; gap:12px;
+  font-size:var(--t--1); letter-spacing:.13em; text-transform:uppercase;
+  color:var(--quiet); font-weight:600;
+}
+.hero__note span{ width:1px; height:26px; background:var(--line); display:block; }
+
+/* floating geometry that parallaxes behind the words */
+.float{ position:absolute; pointer-events:none; }
+.float--l{ left:calc(50% - min(560px, 46vw)); top:16%; width:clamp(120px,15vw,230px); opacity:.9; }
+.float--r{ left:calc(50% + min(400px, 32vw)); top:34%; width:clamp(100px,12vw,190px); opacity:.85; }
+@media (max-width:900px){ .float{ display:none; } }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   8. TRUST STRIP
+   ═══════════════════════════════════════════════════════════════════════════ */
+.trust{ background:var(--paper-2); border-block:1px solid var(--line-soft); }
+.trust__row{
+  display:grid; grid-template-columns:repeat(4,1fr);
+  padding-block:clamp(38px,4.6vw,58px);
+}
+.trust__cell{ padding-inline:clamp(14px,2.4vw,32px); border-left:1px solid var(--line-soft); text-align:center; }
+.trust__cell:first-child{ border-left:0; }
+.trust__n{ font-family:var(--serif); font-size:var(--t-3); color:var(--ink); line-height:1.1; }
+.trust__l{ font-size:var(--t--1); letter-spacing:.13em; text-transform:uppercase; color:var(--quiet); font-weight:600; margin-top:.7rem; }
+@media (max-width:760px){
+  .trust__row{ grid-template-columns:repeat(2,1fr); gap:34px 0; }
+  .trust__cell:nth-child(odd){ border-left:0; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   9. STORY
+   ═══════════════════════════════════════════════════════════════════════════ */
+.story__art{ position:relative; }
+.story__art .plate{
+  background:var(--paper-2); border:1px solid var(--line-soft); border-radius:var(--r);
+  box-shadow:var(--sh-2); padding:clamp(22px,3vw,34px);
+}
+.story__caption{
+  margin-top:16px; font-size:var(--t--1); color:var(--quiet); line-height:1.6;
+  padding-left:14px; border-left:1px solid var(--line);
+}
+.values{ list-style:none; margin:2.4rem 0 0; padding:0; display:grid; gap:0; }
+.values li{
+  display:grid; grid-template-columns:auto 1fr; gap:18px; align-items:baseline;
+  padding:20px 0; border-top:1px solid var(--line-soft);
+}
+.values li:last-child{ border-bottom:1px solid var(--line-soft); }
+.values b{ font-family:var(--serif); font-weight:400; color:var(--ink); font-size:var(--t-0); min-width:8.2rem; }
+.values span{ color:var(--muted); }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   10. JOURNAL / TIMELINE
+   ═══════════════════════════════════════════════════════════════════════════ */
+.journal__head{ display:grid; grid-template-columns:var(--gold-cols); gap:clamp(24px,5vw,72px); align-items:end; margin-bottom:clamp(48px,6vw,80px); }
+@media (max-width:900px){ .journal__head{ grid-template-columns:1fr; gap:22px; } }
+
+.tl{ position:relative; }
+.tl__spine{
+  position:absolute; left:calc(108px + 20px); top:6px; bottom:6px; width:1px;
+  background:linear-gradient(180deg, rgba(220,228,238,0) 0%, var(--line) 5%, var(--line) 95%, rgba(220,228,238,0) 100%);
+}
+.entry{
+  position:relative; display:grid;
+  grid-template-columns:108px 41px 1fr;
+  padding-block:clamp(26px,3.4vw,42px);
+}
+.entry__when{ text-align:right; padding-top:4px; }
+.entry__d{ font-family:var(--serif); font-size:var(--t-1); color:var(--ink); line-height:1.15; }
+.entry__y{ font-size:var(--t--1); letter-spacing:.16em; color:var(--quiet); font-weight:600; margin-top:5px; }
+.entry__node{
+  position:relative; display:flex; justify-content:center; padding-top:12px;
+}
+.entry__node i{
+  width:9px; height:9px; border-radius:var(--r-pill);
+  background:var(--paper); border:1.5px solid var(--quiet); display:block;
+  transition:background-color .6s var(--ease), border-color .6s var(--ease), box-shadow .6s var(--ease);
+}
+.entry.is-next .entry__node i{ background:var(--brand); border-color:var(--brand); box-shadow:0 0 0 5px var(--brand-soft); }
+.entry.in .entry__node i{ border-color:var(--slate); }
+.entry.is-next.in .entry__node i{ border-color:var(--brand); }
+
+.card{
+  background:var(--paper-2); border:1px solid var(--line-soft); border-radius:var(--r);
+  box-shadow:var(--sh-1); padding:clamp(22px,2.6vw,32px);
+  display:grid; grid-template-columns:var(--gold-cols); gap:clamp(20px,3.4vw,44px); align-items:center;
+  transition:box-shadow .6s var(--ease), transform .6s var(--ease), border-color .5s var(--ease);
+}
+.card:hover{ box-shadow:var(--sh-2); transform:translateY(-2px); border-color:var(--line); }
+.tag{
+  display:inline-flex; align-items:center; gap:.55em;
+  font-size:var(--t--2); font-weight:600; letter-spacing:.15em; text-transform:uppercase;
+  color:var(--muted); background:var(--paper-3); border:1px solid var(--line-soft);
+  border-radius:var(--r-pill); padding:.36em 1em; margin-bottom:1.05rem;
+}
+.tag--next{ color:var(--brand-ink); background:var(--brand-soft); border-color:rgba(255,0,0,.16); }
+.tag i{ width:5px; height:5px; border-radius:var(--r-pill); background:currentColor; opacity:.65; }
+.card h3{ margin-bottom:.6rem; font-size:clamp(var(--t-1), 2.1vw, var(--t-2)); }
+.card p{ color:var(--muted); font-size:calc(var(--t-0) * .97); }
+.card__meta{
+  margin-top:1.2rem; display:flex; flex-wrap:wrap; gap:10px 22px;
+  font-size:var(--t--1); color:var(--quiet); letter-spacing:.04em;
+}
+.card__meta span{ display:inline-flex; align-items:center; gap:.5em; }
+.card__glyph{ display:grid; place-items:center; }
+.card__glyph svg{ width:min(190px, 100%); }
+
+@media (max-width:820px){
+  .entry{ grid-template-columns:74px 30px 1fr; }
+  .tl__spine{ left:calc(74px + 14px); }
+  .entry__d{ font-size:var(--t-0); }
+  .card{ grid-template-columns:1fr; }
+  .card__glyph{ order:-1; justify-items:start; }
+  .card__glyph svg{ width:120px; }
+}
+@media (max-width:560px){
+  .entry{ grid-template-columns:1fr; }
+  .tl__spine{ display:none; }
+  .entry__node{ display:none; }
+  .entry__when{ text-align:left; display:flex; align-items:baseline; gap:10px; margin-bottom:14px; }
+  .entry__y{ margin-top:0; }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   11. IMMERSIVE MEDIA BAND
+   ═══════════════════════════════════════════════════════════════════════════ */
+.immersive{
+  position:relative; overflow:hidden;
+  background:linear-gradient(170deg, var(--navy-mid) 0%, var(--navy-deep) 62%, #08111D 100%);
+  color:#D9E3F0;
+  padding-block:clamp(120px,15vw,200px);
+}
+.immersive::before{
+  content:""; position:absolute; inset:0;
+  background:radial-gradient(70% 50% at 22% 12%, rgba(96,138,190,.20) 0%, rgba(11,22,38,0) 70%);
+  pointer-events:none;
+}
+.immersive__art{ position:absolute; inset:0; pointer-events:none; }
+.immersive__art svg{ position:absolute; }
+.immersive__art .m1{ left:50%; top:50%; width:min(1500px,150vw); transform:translate(-50%,-50%); opacity:.9; }
+.immersive__in{ position:relative; z-index:2; text-align:center; }
+.immersive .kicker{ color:rgba(217,227,240,.5); }
+.immersive .serif-quote{ color:#F0F5FB; }
+.immersive__by{
+  margin-top:2.2rem; font-size:var(--t--1); letter-spacing:.18em; text-transform:uppercase;
+  color:rgba(217,227,240,.45); font-weight:600;
+}
+.immersive__cta{ margin-top:3rem; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   12. ACTIVITIES
+   ═══════════════════════════════════════════════════════════════════════════ */
+.acts{ display:grid; grid-template-columns:repeat(4,1fr); gap:clamp(16px,1.8vw,24px); margin-top:clamp(44px,5vw,68px); }
+@media (max-width:980px){ .acts{ grid-template-columns:repeat(2,1fr); } }
+@media (max-width:520px){ .acts{ grid-template-columns:1fr; } }
+.act{
+  background:var(--paper-2); border:1px solid var(--line-soft); border-radius:var(--r);
+  box-shadow:var(--sh-1); padding:clamp(24px,2.4vw,30px);
+  display:flex; flex-direction:column; gap:16px;
+  transition:box-shadow .6s var(--ease), transform .6s var(--ease), border-color .5s var(--ease);
+}
+.act:hover{ box-shadow:var(--sh-2); transform:translateY(-3px); border-color:var(--line); }
+.act svg{ width:74px; height:74px; }
+.act h4{ margin-top:.4rem; }
+.act p{ color:var(--muted); font-size:calc(var(--t-0) * .95); }
+.act__foot{ margin-top:auto; padding-top:14px; border-top:1px solid var(--line-soft); font-size:var(--t--1); color:var(--quiet); letter-spacing:.06em; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   13. JOIN
+   ═══════════════════════════════════════════════════════════════════════════ */
+.join{ background:var(--paper-2); border-top:1px solid var(--line-soft); }
+.join__box{
+  position:relative; overflow:hidden;
+  background:linear-gradient(180deg, #FFFFFF 0%, var(--paper) 100%);
+  border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--sh-2);
+  padding:clamp(40px,6vw,78px) clamp(28px,5vw,64px);
+  text-align:center;
+}
+.join__box::after{
+  content:""; position:absolute; left:0; right:0; top:0; height:2px;
+  background:linear-gradient(90deg, rgba(255,0,0,0) 0%, var(--brand) 50%, rgba(255,0,0,0) 100%);
+  opacity:.5;
+}
+.join__art{ position:absolute; right:-40px; bottom:-40px; width:280px; opacity:.5; pointer-events:none; }
+.join__cta{ display:flex; flex-wrap:wrap; gap:14px; justify-content:center; margin-top:2.2rem; }
+.join__fine{ margin-top:1.8rem; font-size:var(--t--1); color:var(--quiet); }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   14. FOOTER
+   ═══════════════════════════════════════════════════════════════════════════ */
+.ftr{ background:var(--paper); border-top:1px solid var(--line); position:relative; overflow:hidden; }
+.ftr__mark{
+  position:absolute; right:-70px; bottom:-90px; width:340px; opacity:.05; pointer-events:none;
+  filter:grayscale(1);
+}
+.ftr__grid{
+  position:relative; display:grid; grid-template-columns:1.618fr 1fr 1fr; gap:clamp(28px,5vw,64px);
+  padding-block:clamp(56px,7vw,84px);
+}
+@media (max-width:800px){ .ftr__grid{ grid-template-columns:1fr 1fr; } .ftr__brand{ grid-column:1 / -1; } }
+.ftr__brand p{ color:var(--muted); font-size:calc(var(--t-0) * .95); margin-top:1.1rem; max-width:34ch; }
+.ftr h5{
+  margin:0 0 1.15rem; font-family:var(--sans); font-size:var(--t--1); font-weight:600;
+  letter-spacing:.16em; text-transform:uppercase; color:var(--quiet);
+}
+.ftr ul{ list-style:none; margin:0; padding:0; display:grid; gap:.7rem; }
+.ftr ul a{ color:var(--slate); border-bottom:1px solid transparent; transition:color .4s var(--ease), border-color .4s var(--ease); }
+.ftr ul a:hover{ color:var(--ink); border-bottom-color:var(--brand); }
+.ftr__base{
+  position:relative; border-top:1px solid var(--line-soft); padding-block:24px;
+  display:flex; flex-wrap:wrap; gap:10px 26px; justify-content:space-between;
+  font-size:var(--t--1); color:var(--quiet);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   15. MOTION — fade-ups (slow, calm) + parallax hooks
+   ═══════════════════════════════════════════════════════════════════════════ */
+.rise{
+  opacity:0; transform:translate3d(0, 26px, 0);
+  transition:opacity var(--slow) var(--ease), transform var(--slow) var(--ease);
+  transition-delay:var(--d, 0s);
+}
+.rise.in{ opacity:1; transform:none; }
+
+/* Parallax is applied through --py so each layer keeps its own base transform. */
+[data-par]{ will-change:transform; transform:translate3d(0, var(--py, 0px), 0); }
+.hero__art .a1[data-par]{ transform:translateX(-50%) translate3d(0, var(--py, 0px), 0); }
+.immersive__art .m1[data-par]{ transform:translate(-50%,-50%) translate3d(0, var(--py, 0px), 0); }
+
+@media (prefers-reduced-motion:reduce){
+  html{ scroll-behavior:auto; }
+  *,*::before,*::after{ animation-duration:.001ms !important; transition-duration:.001ms !important; }
+  .rise{ opacity:1 !important; transform:none !important; }
+  .hub__lines line{ stroke-dashoffset:0 !important; }
 }
 </style>
 </head>
 
-<body class="font-body">
+<body>
 
-<!-- =========================================================================
-     FIXED BACKGROUND LAYERS FOR ACT 1
-     ========================================================================= -->
-<div id="bm-bg" class="grain"></div>
-<div id="bm-bg-cool"></div>
+<!-- ══ shared SVG gradients for every abstract 3D vector on the page ══ -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <defs>
+    <linearGradient id="gMist" x1="0" y1="0" x2=".7" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D6E0EC"/>
+    </linearGradient>
+    <linearGradient id="gMist2" x1="0" y1="0" x2=".6" y2="1">
+      <stop offset="0" stop-color="#EAF0F7"/><stop offset="1" stop-color="#C3D1E1"/>
+    </linearGradient>
+    <linearGradient id="gNavy" x1=".1" y1="0" x2=".9" y2="1">
+      <stop offset="0" stop-color="#33506F"/><stop offset="1" stop-color="#14243A"/>
+    </linearGradient>
+    <linearGradient id="gNavySoft" x1=".2" y1="0" x2=".8" y2="1">
+      <stop offset="0" stop-color="#7E97B6"/><stop offset="1" stop-color="#3B5678"/>
+    </linearGradient>
+    <linearGradient id="gRed" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF3B3B"/><stop offset="1" stop-color="#C10E11"/>
+    </linearGradient>
+    <radialGradient id="gSphere" cx=".34" cy=".3" r=".82">
+      <stop offset="0"   stop-color="#FFFFFF"/>
+      <stop offset=".45" stop-color="#D3DFEC"/>
+      <stop offset="1"   stop-color="#8FA5BF"/>
+    </radialGradient>
+    <radialGradient id="gSphereDark" cx=".34" cy=".28" r=".85">
+      <stop offset="0"   stop-color="#4E6D92"/>
+      <stop offset=".5"  stop-color="#25405E"/>
+      <stop offset="1"   stop-color="#0E1B2C"/>
+    </radialGradient>
+    <linearGradient id="gLineFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#C7D4E2" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#C7D4E2"/>
+      <stop offset="1" stop-color="#C7D4E2" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+</svg>
 
-<!-- =========================================================================
-     THE LOGO STAGE  (lives at body level so it can float over anything)
-     Just the logo. It drops into the centre of the transition and then slides
-     into the top-left corner — no 3D, no spin, no flip.
-     ========================================================================= -->
-<div id="medallion-stage" role="button" tabindex="-1" aria-label="Zum Seitenanfang">
-  <img src="assets/tiga-logo.svg" alt="T.I.G.A." decoding="async" />
-</div>
+<!-- ══════════════════════════ HEADER (the hub trigger) ══════════════════════ -->
+<header class="hdr" id="hdr">
+  <div class="wrap hdr__in">
+    <a class="brand" href="#top" aria-label="T.I.G.A. Aachen — home">
+      <img class="brand__mark" src="assets/tiga-logo.svg" alt="" aria-hidden="true" />
+      <span class="brand__txt">
+        <span class="brand__name">T.I.G.A.</span>
+        <span class="brand__sub">Aachen</span>
+      </span>
+    </a>
 
-<!-- Floating navigation that fades in once the logo has parked -->
-<nav id="anchor-nav" aria-label="Sprungnavigation">
-  <a href="#konferenzen">Konferenzen</a>
-  <a href="#rueckblick">Rückblick</a>
-  <a href="#cta">Mitmachen</a>
+    <button class="hub-btn" id="hubOpen" aria-expanded="false" aria-controls="hub">
+      <span class="hub-btn__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Menu</span>
+    </button>
+  </div>
+</header>
+
+<!-- ══════════════════════ HUB &amp; SPOKE NAVIGATION ════════════════════════ -->
+<nav class="hub" id="hub" aria-label="Main" aria-hidden="true">
+  <button class="hub__close" id="hubClose" aria-label="Close menu">
+    <svg width="17" height="17" viewBox="0 0 17 17" fill="none" aria-hidden="true">
+      <path d="M1 1l15 15M16 1L1 16" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+    </svg>
+  </button>
+
+  <div class="hub__stage">
+    <!-- spoke connectors, drawn slowly on open -->
+    <svg class="hub__lines" viewBox="0 0 800 800" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+      <circle cx="400" cy="400" r="101" />
+      <circle cx="400" cy="400" r="400" stroke-dasharray="2 8" />
+      <line x1="400"   y1="290" x2="400"   y2="0"   />
+      <line x1="495.3" y1="345" x2="746.4" y2="200" />
+      <line x1="495.3" y1="455" x2="746.4" y2="600" />
+      <line x1="400"   y1="510" x2="400"   y2="800" />
+      <line x1="304.7" y1="455" x2="53.6"  y2="600" />
+      <line x1="304.7" y1="345" x2="53.6"  y2="200" />
+    </svg>
+
+    <div class="hub__core">
+      <img src="assets/tiga-logo.svg" alt="T.I.G.A. Aachen" />
+    </div>
+
+    <div class="spoke" style="--a:-90deg;  --d:.20s"><a class="spoke__a" href="#top"        data-close><span class="spoke__n">01</span><span class="spoke__t">Home</span><span class="spoke__d">Start here</span></a></div>
+    <div class="spoke" style="--a:-30deg;  --d:.28s"><a class="spoke__a" href="#story"      data-close><span class="spoke__n">02</span><span class="spoke__t">Our Story</span><span class="spoke__d">Who we are</span></a></div>
+    <div class="spoke" style="--a:30deg;   --d:.36s"><a class="spoke__a" href="#journal"    data-close><span class="spoke__n">03</span><span class="spoke__t">Journal</span><span class="spoke__d">The year so far</span></a></div>
+    <div class="spoke" style="--a:90deg;   --d:.44s"><a class="spoke__a" href="#activities" data-close><span class="spoke__n">04</span><span class="spoke__t">Activities</span><span class="spoke__d">What we do</span></a></div>
+    <div class="spoke" style="--a:150deg;  --d:.52s"><a class="spoke__a" href="#join"       data-close><span class="spoke__n">05</span><span class="spoke__t">Membership</span><span class="spoke__d">Join us</span></a></div>
+    <div class="spoke" style="--a:210deg;  --d:.60s"><a class="spoke__a" href="#contact"    data-close><span class="spoke__n">06</span><span class="spoke__t">Contact</span><span class="spoke__d">Reach the board</span></a></div>
+  </div>
+
+  <div class="hub__foot">
+    <!-- [CONTENT] real handles / addresses -->
+    <a href="mailto:info@tiga-aachen.de">info@tiga-aachen.de</a>
+    <a href="#" >Instagram</a>
+    <a href="#" >Imprint</a>
+  </div>
 </nav>
 
+<main id="top">
 
-<!-- #########################################################################
-     ACT 1 — B.M. (BEFORE MEDALLION)
-     ######################################################################### -->
-<main class="act1" id="act1">
+<!-- ══════════════════════════════ HERO ══════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero__grid" aria-hidden="true"><i></i><i></i><i></i></div>
 
-  <!-- ===================================================================== -->
-  <!-- ACT 1: HERO                                                           -->
-  <!-- ===================================================================== -->
-  <section id="hero" class="min-h-screen flex flex-col items-center justify-center text-center px-6 py-16 relative">
+  <!-- abstract 3D vector field, three parallax depths -->
+  <div class="hero__art" aria-hidden="true">
+    <svg class="a1" viewBox="0 0 1240 620" fill="none" data-par="-0.035">
+      <!-- horizon arcs -->
+      <ellipse cx="620" cy="430" rx="560" ry="150" stroke="url(#gLineFade)" stroke-width="1"/>
+      <ellipse cx="620" cy="430" rx="420" ry="112" stroke="url(#gLineFade)" stroke-width="1" opacity=".7"/>
+      <ellipse cx="620" cy="430" rx="280" ry="76"  stroke="url(#gLineFade)" stroke-width="1" opacity=".45"/>
+      <path d="M60 430a560 150 0 0 1 1120 0" stroke="#FF0000" stroke-opacity=".18" stroke-width="1"/>
+    </svg>
+  </div>
 
-    <!-- The real logo (background rect stripped so it sits on black).
-         This is the largest instance on the page by design.
-         NOTE: nothing in the hero is hidden via CSS. The entrance animation
-         hides these with gsap.set() and then reveals them, so if the JS ever
-         fails to run the hero still shows up in full. -->
-    <div id="logo-slot" class="mb-6 w-[min(62vw,380px)] aspect-square">
-      <img src="assets/tiga-logo.svg" alt="T.I.G.A. Logo — Türkische Internationale Gemeinschaft Aachen"
-           class="h-full w-full object-contain" width="380" height="380" decoding="async" />
-      <div class="placeholder-logo hidden h-full w-full rounded-full border-2 border-ink/40 grid place-items-center">
-        <span class="font-display font-bold text-sm tracking-widest">TIGA</span>
+  <div class="float float--l" aria-hidden="true" data-par="0.09">
+    <!-- isometric cube -->
+    <svg viewBox="0 0 220 240" fill="none">
+      <ellipse cx="112" cy="214" rx="66" ry="13" fill="#0F1B2D" opacity=".05"/>
+      <path d="M110 34 L178 73 L110 112 L42 73 Z" fill="url(#gMist)"/>
+      <path d="M42 73 L110 112 L110 190 L42 151 Z" fill="url(#gNavySoft)" opacity=".85"/>
+      <path d="M178 73 L110 112 L110 190 L178 151 Z" fill="url(#gNavy)"/>
+      <path d="M110 34 L178 73 L110 112 L42 73 Z" stroke="#FFFFFF" stroke-opacity=".55"/>
+      <circle cx="110" cy="73" r="5" fill="#FF0000" opacity=".7"/>
+    </svg>
+  </div>
+
+  <div class="float float--r" aria-hidden="true" data-par="0.14">
+    <!-- sphere + orbit -->
+    <svg viewBox="0 0 200 200" fill="none">
+      <ellipse cx="100" cy="104" rx="86" ry="30" stroke="#B9C8DA" stroke-width="1"/>
+      <circle cx="100" cy="96" r="52" fill="url(#gSphere)"/>
+      <path d="M48 96a52 52 0 0 0 104 0" stroke="#FFFFFF" stroke-opacity=".5"/>
+      <ellipse cx="100" cy="104" rx="86" ry="30" stroke="#FF0000" stroke-opacity=".22" stroke-width="1" stroke-dasharray="3 8"/>
+    </svg>
+  </div>
+
+  <div class="wrap hero__in">
+    <div class="narrow narrow--center">
+      <p class="kicker rise">Accredited student community · RWTH Aachen</p>
+      <h1 class="rise" style="--d:.08s">A steady place<br/>to <em>belong</em> in Aachen.</h1>
+      <p class="lede rise" style="--d:.16s">
+        Türkisch-International Gemeinschaft Aachen brings Turkish and international
+        students together — on hiking trails, around picnic tables and in seminar
+        rooms. No noise, no pressure. Just people who keep showing up for each other.
+      </p>
+      <div class="hero__cta rise" style="--d:.24s">
+        <a class="btn btn--primary" href="#journal"><span class="btn__dot"></span>Read the journal</a>
+        <a class="btn btn--ghost" href="#join">How to join</a>
       </div>
+      <p class="hero__note rise" style="--d:.32s">
+        <span aria-hidden="true"></span>Since 2016 · Open to every faculty
+      </p>
     </div>
-
-    <p id="hero-eyebrow" class="eyebrow text-ink/70 mb-7">
-      <i class="fa-solid fa-certificate mr-2 text-brand"></i>Akkreditierte Hochschulgruppe der RWTH Aachen
-    </p>
-
-    <!-- Kinetic typography: letters are wrapped in spans by JS -->
-    <h1 class="hero-title text-ink kinetic" data-kinetic>T.I.G.A.</h1>
-
-    <p id="hero-sub" class="mt-8 text-base md:text-2xl font-light text-ink/85 max-w-3xl">
-      Türkische Internationale Gemeinschaft Aachen
-    </p>
-
-    <p id="hero-tagline"
-       class="mt-5 font-display text-lg md:text-3xl text-brand tracking-wide">
-      „Von der Uni bis zum Gipfel."
-    </p>
-
-    <!-- Pulsing scroll cue -->
-    <button id="scroll-cue"
-            class="scroll-cue absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 text-ink/85 bg-transparent border-0 cursor-pointer"
-            aria-label="Weiterscrollen">
-      <span class="eyebrow text-[.62rem] text-ink/60">Scroll to unlock</span>
-      <span class="relative grid place-items-center h-11 w-11 rounded-full border border-ink/25">
-        <span class="ring"></span>
-        <i class="fa-solid fa-chevron-down"></i>
-      </span>
-    </button>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- ACT 1: CREDIBILITY STRIP (sliding glass ribbon)                       -->
-  <!-- ===================================================================== -->
-  <section id="credibility" class="relative py-7 overflow-hidden border-y border-paper/15">
-    <!-- The track is duplicated once; the keyframe scrolls exactly -50%,
-         which makes the loop seamless. -->
-    <div class="marquee" id="marquee-track">
-      <div class="flex items-center gap-5 pr-5" data-marquee-group>
-        <div class="glass-chip rounded-full px-7 py-4 flex items-center gap-3 whitespace-nowrap">
-          <i class="fa-solid fa-award text-paper text-xl"></i>
-          <span class="text-paper font-semibold">RWTH Akkreditierte Hochschulgruppe</span>
-        </div>
-        <div class="glass-chip rounded-full px-7 py-4 flex items-center gap-3 whitespace-nowrap">
-          <i class="fa-solid fa-users text-paper/85 text-xl"></i>
-          <span class="text-paper font-semibold">300+ Mitglieder</span>
-        </div>
-        <div class="glass-chip rounded-full px-7 py-4 flex items-center gap-3 whitespace-nowrap">
-          <i class="fa-solid fa-person-biking text-paper text-xl"></i>
-          <span class="text-paper font-semibold">500km+ Radtouren</span>
-        </div>
-        <div class="glass-chip rounded-full px-7 py-4 flex items-center gap-3 whitespace-nowrap">
-          <i class="fa-solid fa-mountain-sun text-paper/85 text-xl"></i>
-          <span class="text-paper font-semibold">40+ Events pro Jahr</span>
-        </div>
-        <div class="glass-chip rounded-full px-7 py-4 flex items-center gap-3 whitespace-nowrap">
-          <i class="fa-solid fa-globe text-paper text-xl"></i>
-          <span class="text-paper font-semibold">18 Nationalitäten</span>
-        </div>
-      </div>
-      <!-- The JS clones the group above into here for the seamless loop -->
-      <div class="flex items-center gap-5 pr-5" id="marquee-clone"></div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- ACT 1: SPLIT-SCREEN TEASER (50 / 50)                                  -->
-  <!-- Scrolling through this section scrubs the page background from        -->
-  <!-- red-charged black to a cold, stark black (see initBackgroundShift()).  -->
-  <!-- ===================================================================== -->
-  <section id="teaser" class="min-h-screen flex items-center px-6 md:px-12 py-24">
-    <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 md:gap-16 items-center w-full">
-
-      <!-- LEFT: placeholder collage (black / white / red tiles + icons) -->
-      <div class="grid grid-cols-2 grid-rows-3 gap-4 h-[420px] md:h-[560px]" id="collage">
-        <div class="collage-tile row-span-2 text-paper" style="background:linear-gradient(150deg,#1C1C1C,#000)">
-          <!-- [ASSET] replace with <img src="assets/hike.webp" loading="lazy"> -->
-          <i class="fa-solid fa-person-hiking"></i>
-          <span class="tag">Wandern · Eifel</span>
-        </div>
-        <div class="collage-tile text-paper" style="background:linear-gradient(150deg,#E20000,#8C0B0E)">
-          <i class="fa-solid fa-person-biking"></i>
-          <span class="tag">Radtour · Vaalserberg</span>
-        </div>
-        <div class="collage-tile row-span-2 text-ink" style="background:linear-gradient(150deg,#FDFDFD,#C4C4C4)">
-          <i class="fa-solid fa-basket-shopping"></i>
-          <span class="tag">Picknick · Westpark</span>
-        </div>
-        <div class="collage-tile text-ink" style="background:linear-gradient(150deg,#E4E4E6,#B9BABE)">
-          <i class="fa-solid fa-campground"></i>
-          <span class="tag">Camp · Ardennen</span>
-        </div>
-      </div>
-
-      <!-- RIGHT: mission statement -->
-      <div>
-        <p class="eyebrow text-ink/60 mb-6 reveal">Act I — Draußen</p>
-        <h2 class="font-display font-bold text-ink text-4xl md:text-6xl leading-[1.05] reveal">
-          Wir teilen nicht nur Hörsäle.<br />
-          <span class="text-brand">Wir teilen Abenteuer.</span>
-        </h2>
-        <p class="mt-8 text-lg md:text-xl text-ink/80 font-light leading-relaxed reveal">
-          T.I.G.A. bringt Studierende aus aller Welt zusammen — auf dem Sattel, auf dem
-          Gipfel und auf der Picknickdecke. Was auf einer Radtour beginnt, wird zu einem
-          Netzwerk, das durch das ganze Studium trägt.
-        </p>
-        <div class="mt-10 flex flex-wrap gap-4 reveal">
-          <span class="glass-chip-light rounded-full px-5 py-3 text-ink text-sm"><i class="fa-solid fa-person-biking mr-2 text-brand"></i>Radtouren</span>
-          <span class="glass-chip-light rounded-full px-5 py-3 text-ink text-sm"><i class="fa-solid fa-person-hiking mr-2 text-brand"></i>Wanderungen</span>
-          <span class="glass-chip-light rounded-full px-5 py-3 text-ink text-sm"><i class="fa-solid fa-basket-shopping mr-2 text-brand"></i>Picknicks</span>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-
-<!-- #########################################################################
-     THE TRANSITION — LOGO "GEAR SHIFT"
-     The .scene is pinned by GSAP ScrollTrigger. One scrubbed timeline runs:
-       1. backdrop zooms in + blurs
-       2. the logo drops from the top and bounces into centre
-       3. it holds still while "Akademie & Austausch" comes up beneath it
-       4. shrink + slot into the top-left corner (becomes the nav anchor)
-       5. curtains split → Act 2 is revealed
-     The logo only ever moves — it never rotates, spins or flips.
-     ######################################################################### -->
-<section id="transition" aria-label="Übergang zu Akademie und Austausch">
-  <div class="scene" id="scene">
-
-    <!-- 1. zooming / blurring backdrop -->
-    <div class="scene-bg grain" id="scene-bg"></div>
-
-    <!-- 6. what the curtains hide: the Act 2 title card -->
-    <div class="act2-reveal" id="act2-reveal">
-      <div class="px-8">
-        <p class="eyebrow text-ink/50 mb-5">Act II — A.M. · After Medallion</p>
-        <h2 class="font-display font-bold text-4xl md:text-7xl leading-none text-ink">
-          Akademie<span class="text-brand"> &amp; </span>Austausch
-        </h2>
-        <p class="mt-6 text-base md:text-xl text-ink/65 max-w-2xl mx-auto font-light">
-          Vom Sattel in den Hörsaal: Konferenzen, Seminare und Fachvorträge
-          mit Sprecher:innen der RWTH Aachen.
-        </p>
-      </div>
-    </div>
-
-    <!-- the two curtains (top slides up, bottom slides down) -->
-    <div class="curtain curtain-top" id="curtain-top">
-      <div class="curtain-inner grain"></div>
-      <div class="curtain-edge"></div>
-    </div>
-    <div class="curtain curtain-bottom" id="curtain-bottom">
-      <div class="curtain-inner grain"></div>
-      <div class="curtain-edge"></div>
-    </div>
-
-    <!-- tiny scroll hint that fades out as the sequence starts -->
-    <div id="trans-hint" class="absolute bottom-8 left-1/2 -translate-x-1/2 z-[4] eyebrow text-ink/45 text-[.62rem]">
-      weiter scrollen
-    </div>
-
-    <!-- BEAT 2 reveal: the Act 2 title comes up under the resting logo. -->
-    <p id="medallion-caption"
-       class="absolute left-1/2 -translate-x-1/2 z-[4] font-display font-bold uppercase text-center whitespace-nowrap">
-      Akademie <span class="text-brand">&amp;</span> Austausch
-    </p>
   </div>
 </section>
 
+<!-- ══════════════════════════ TRUST STRIP ═══════════════════════════════════ -->
+<!-- [CONTENT] replace all four figures with verified numbers -->
+<section class="trust">
+  <div class="wrap">
+    <div class="trust__row">
+      <div class="trust__cell rise"><div class="trust__n">2016</div><div class="trust__l">Founded</div></div>
+      <div class="trust__cell rise" style="--d:.08s"><div class="trust__n">RWTH</div><div class="trust__l">Accredited at</div></div>
+      <div class="trust__cell rise" style="--d:.16s"><div class="trust__n">30+</div><div class="trust__l">Events a year</div></div>
+      <div class="trust__cell rise" style="--d:.24s"><div class="trust__n">400+</div><div class="trust__l">Students reached</div></div>
+    </div>
+  </div>
+</section>
 
-<!-- #########################################################################
-     ACT 2 — A.M. (AFTER MEDALLION)
-     ######################################################################### -->
-<div class="act2">
-
-  <!-- ===================================================================== -->
-  <!-- ACT 2: CONFERENCE CAROUSEL (horizontal, 3D tilt on hover)             -->
-  <!-- ===================================================================== -->
-  <section id="konferenzen" class="pt-28 pb-20">
-    <div class="max-w-7xl mx-auto px-6 md:px-10 flex flex-wrap items-end justify-between gap-6 mb-12">
+<!-- ═══════════════════════════════ STORY ════════════════════════════════════ -->
+<section class="band" id="story">
+  <div class="wrap">
+    <div class="gold">
       <div>
-        <p class="eyebrow text-brand mb-4 reveal">Kommende Termine</p>
-        <h2 class="font-display font-bold text-4xl md:text-6xl text-ink leading-tight reveal">
-          Konferenzen &amp; Seminare
-        </h2>
+        <p class="kicker rise">Our story</p>
+        <h2 class="rise" style="--d:.06s">We build the calm kind of community.</h2>
+        <div class="lede rise" style="--d:.12s; margin-top:1.6rem">
+          <p>
+            T.I.G.A. began with a handful of students who missed something simple:
+            a group you could join without explaining yourself first. Turkish
+            students, international students, German students — the door is the
+            same width for everyone.
+          </p>
+          <p>
+            We are accredited at RWTH Aachen, which means our events are held to
+            the university's standards and our board is accountable to its members.
+            We plan slowly, we announce early, and we do what the calendar says
+            we will do.
+          </p>
+        </div>
+
+        <ul class="values">
+          <li class="rise"><b>Steady</b><span>A published calendar, kept. Every hike, picnic and seminar is announced weeks ahead — never improvised the night before.</span></li>
+          <li class="rise" style="--d:.06s"><b>Open</b><span>No membership fee, no language test, no faculty requirement. Bring a friend; bring someone who arrived last week.</span></li>
+          <li class="rise" style="--d:.12s"><b>Careful</b><span>Small groups, real conversations, and a board you can reach by name. Trust is built in ordinary moments.</span></li>
+        </ul>
       </div>
-      <div class="flex gap-3 reveal">
-        <button class="rail-btn" id="rail-prev" aria-label="Vorherige Konferenz"><i class="fa-solid fa-arrow-left"></i></button>
-        <button class="rail-btn" id="rail-next" aria-label="Nächste Konferenz"><i class="fa-solid fa-arrow-right"></i></button>
+
+      <div class="story__art rise" style="--d:.18s">
+        <div class="plate" data-par="0.05">
+          <!-- abstract 3D vector: stacked planes = layered community -->
+          <svg viewBox="0 0 300 330" fill="none" aria-hidden="true">
+            <ellipse cx="150" cy="292" rx="104" ry="20" fill="#0F1B2D" opacity=".05"/>
+            <path d="M150 232 L252 288 L150 344 L48 288 Z" fill="url(#gNavy)" opacity=".16" transform="translate(0,-42)"/>
+            <path d="M150 176 L252 232 L150 288 L48 232 Z" fill="url(#gMist2)"/>
+            <path d="M150 176 L252 232 L150 288 L48 232 Z" stroke="#FFFFFF" stroke-opacity=".7"/>
+            <path d="M150 108 L252 164 L150 220 L48 164 Z" fill="url(#gNavySoft)"/>
+            <path d="M150 108 L252 164 L150 220 L48 164 Z" stroke="#FFFFFF" stroke-opacity=".35"/>
+            <path d="M150 40 L252 96 L150 152 L48 96 Z" fill="url(#gMist)"/>
+            <path d="M150 40 L252 96 L150 152 L48 96 Z" stroke="#C7D4E2"/>
+            <circle cx="150" cy="96" r="7" fill="#FF0000" opacity=".8"/>
+            <path d="M150 96 L150 40" stroke="#FF0000" stroke-opacity=".3"/>
+          </svg>
+        </div>
+        <p class="story__caption">
+          Four layers, one axis. The board changes every year; the centre line
+          does not.
+        </p>
       </div>
     </div>
+  </div>
+</section>
 
-    <!-- Horizontal rail. Cards tilt in 3D following the pointer. -->
-    <div class="rail" id="conf-rail">
-
-      <article class="conf-card" data-tilt>
-        <div class="flex items-start justify-between">
-          <span class="idx">01</span>
-          <span class="eyebrow text-brand">Konferenz</span>
-        </div>
-        <h3 class="font-display font-bold text-2xl md:text-3xl text-ink mt-4 leading-snug">
-          Energiewende &amp; Türkei-Europa Korridor
-        </h3>
-        <dl class="mt-6 space-y-2 text-sm text-ink/75">
-          <div class="flex gap-3"><dt class="w-24 text-ink/45">Datum</dt><dd class="font-medium">14. November 2026</dd></div>
-          <div class="flex gap-3"><dt class="w-24 text-ink/45">Ort</dt><dd class="font-medium">SuperC, RWTH Aachen</dd></div>
-          <div class="flex gap-3"><dt class="w-24 text-ink/45">Sprecher</dt><dd class="font-medium">Prof. Dr.-Ing. A. Yıldırım</dd></div>
-        </dl>
-        <button class="btn-anmelden mt-8">Jetzt Anmelden <i class="fa-solid fa-arrow-right-long"></i></button>
-      </article>
-
-      <article class="conf-card" data-tilt>
-        <div class="flex items-start justify-between">
-          <span class="idx">02</span>
-          <span class="eyebrow text-ink/45">Seminar</span>
-        </div>
-        <h3 class="font-display font-bold text-2xl md:text-3xl text-ink mt-4 leading-snug">
-          Wissenschaftliches Schreiben für Internationals
-        </h3>
-        <dl class="mt-6 space-y-2 text-sm text-ink/75">
-          <div class="flex gap-3"><dt class="w-24 text-ink/45">Datum</dt><dd class="font-medium">09. Dezember 2026</dd></div>
-          <div class="flex gap-3"><dt class="w-24 text-ink/45">Ort</dt><dd class="font-medium">C.A.R.L., Hörsaal H03</dd></div>
-          <div class="flex gap-3"><dt class="w-24 text-ink/45">Sprecher</dt><dd class="font-medium">Dr. M. Keskin</dd></div>
-        </dl>
-        <button class="btn-anmelden mt-8">Jetzt Anmelden <i class="fa-solid fa-arrow-right-long"></i></button>
-      </article>
-
-      <article class="conf-card" data-tilt>
-        <div class="flex items-start justify-between">
-          <span class="idx">03</span>
-          <span class="eyebrow text-brand">Panel</span>
-        </div>
-        <h3 class="font-display font-bold text-2xl md:text-3xl text-ink mt-4 leading-snug">
-          Diaspora, Identität &amp; Ingenieurwesen
-        </h3>
-        <dl class="mt-6 space-y-2 text-sm text-ink/75">
-          <div class="flex gap-3"><dt class="w-24 text-ink/45">Datum</dt><dd class="font-medium">22. Januar 2027</dd></div>
-          <div class="flex gap-3"><dt class="w-24 text-ink/45">Ort</dt><dd class="font-medium">Aula, Hauptgebäude</dd></div>
-          <div class="flex gap-3"><dt class="w-24 text-ink/45">Sprecher</dt><dd class="font-medium">Prof. Dr. E. Demir</dd></div>
-        </dl>
-        <button class="btn-anmelden mt-8">Jetzt Anmelden <i class="fa-solid fa-arrow-right-long"></i></button>
-      </article>
+<!-- ═════════════════════════ JOURNAL / TIMELINE ═════════════════════════════ -->
+<section class="band band--sunken band--rule" id="journal">
+  <div class="wrap">
+    <div class="journal__head">
+      <div>
+        <p class="kicker rise">The journal</p>
+        <h2 class="rise" style="--d:.06s">A year, entry by entry.</h2>
+      </div>
+      <p class="dek rise" style="--d:.12s">
+        Everything we have done and everything that is next, written down in
+        order. Nothing here is a promise we have not already kept once.
+      </p>
     </div>
-  </section>
 
-  <!-- ===================================================================== -->
-  <!-- ACT 2: DUAL-PILLAR SPLIT (parallax)                                   -->
-  <!-- Left 40%: auto-scrolling past-events timeline (pauses on hover)        -->
-  <!-- Right 60%: masonry of speaker placeholders → click opens a quote       -->
-  <!-- ===================================================================== -->
-  <section id="rueckblick" class="py-24 border-t border-ink/10">
-    <div class="max-w-7xl mx-auto px-6 md:px-10 grid lg:grid-cols-[40%_60%] gap-14">
+    <!-- [CONTENT] replace entries with the real T.I.G.A. calendar -->
+    <div class="tl">
+      <div class="tl__spine" aria-hidden="true"></div>
 
-      <!-- LEFT PILLAR — timeline -->
-      <div data-parallax="-40">
-        <p class="eyebrow text-brand mb-4 reveal">Rückblick · Aktiv</p>
-        <h3 class="font-display font-bold text-3xl md:text-4xl text-ink mb-8 reveal">Was bisher geschah</h3>
-
-        <div class="timeline-viewport" id="tl-viewport">
-          <!-- The track's content is cloned by JS for a seamless loop -->
-          <div class="timeline-track" id="tl-track">
-            <div id="tl-group">
-              <div class="tl-item"><span class="tl-emoji">🚴</span><div><p class="font-semibold text-ink">Vaalserberg Dreiländereck-Tour</p><p class="text-sm text-ink/55">62 km · 48 Teilnehmende · Mai 2026</p></div></div>
-              <div class="tl-item"><span class="tl-emoji">🥾</span><div><p class="font-semibold text-ink">Eifelsteig Etappe 3</p><p class="text-sm text-ink/55">18 km · 31 Teilnehmende · April 2026</p></div></div>
-              <div class="tl-item"><span class="tl-emoji">🧺</span><div><p class="font-semibold text-ink">Frühlingspicknick Westpark</p><p class="text-sm text-ink/55">120 Gäste · April 2026</p></div></div>
-              <div class="tl-item"><span class="tl-emoji">🚴</span><div><p class="font-semibold text-ink">Rurtalsperre Rundfahrt</p><p class="text-sm text-ink/55">74 km · 22 Teilnehmende · März 2026</p></div></div>
-              <div class="tl-item"><span class="tl-emoji">🥾</span><div><p class="font-semibold text-ink">Winterwanderung Hohes Venn</p><p class="text-sm text-ink/55">14 km · 40 Teilnehmende · Februar 2026</p></div></div>
-              <div class="tl-item"><span class="tl-emoji">🧺</span><div><p class="font-semibold text-ink">Kültür-Brunch am Lousberg</p><p class="text-sm text-ink/55">85 Gäste · Januar 2026</p></div></div>
-              <div class="tl-item"><span class="tl-emoji">🚴</span><div><p class="font-semibold text-ink">Nacht-Ride durch Aachen</p><p class="text-sm text-ink/55">28 km · 55 Teilnehmende · Dezember 2025</p></div></div>
+      <article class="entry is-next rise">
+        <div class="entry__when"><div class="entry__d">12 Sep</div><div class="entry__y">2026</div></div>
+        <div class="entry__node" aria-hidden="true"><i></i></div>
+        <div class="card">
+          <div>
+            <span class="tag tag--next"><i></i>Next up</span>
+            <h3>Semester opening hike — Eifelsteig, Stage 3</h3>
+            <p>
+              Eighteen kilometres from Roetgen to Monschau, at a pace that lets
+              people talk. We meet at Aachen Hbf, travel together, and no one
+              walks the last stretch alone.
+            </p>
+            <div class="card__meta">
+              <span>Meeting point · Aachen Hbf, 08:15</span>
+              <span>Registration opens 25 Aug</span>
             </div>
           </div>
+          <div class="card__glyph" aria-hidden="true" data-par="0.045">
+            <!-- abstract 3D: ridge prisms -->
+            <svg viewBox="0 0 200 160" fill="none">
+              <ellipse cx="100" cy="139" rx="76" ry="12" fill="#0F1B2D" opacity=".05"/>
+              <path d="M56 132 L96 46 L136 132 Z" fill="url(#gNavySoft)"/>
+              <path d="M96 46 L136 132 L116 132 Z" fill="url(#gNavy)" opacity=".55"/>
+              <path d="M20 132 L58 74 L96 132 Z" fill="url(#gMist2)"/>
+              <path d="M58 74 L96 132 L80 132 Z" fill="#B9C8DA" opacity=".6"/>
+              <path d="M110 132 L146 84 L182 132 Z" fill="url(#gMist)"/>
+              <circle cx="96" cy="46" r="5" fill="#FF0000" opacity=".8"/>
+            </svg>
+          </div>
         </div>
-        <p class="text-xs text-ink/45 mt-4"><i class="fa-solid fa-hand-pointer mr-2"></i>Mit dem Mauszeiger anhalten</p>
-      </div>
+      </article>
 
-      <!-- RIGHT PILLAR — speaker masonry -->
-      <div data-parallax="40">
-        <p class="eyebrow text-ink/45 mb-4 reveal">Rückblick · Akademisch</p>
-        <h3 class="font-display font-bold text-3xl md:text-4xl text-ink mb-8 reveal">Unsere Sprecher:innen</h3>
-
-        <!-- [ASSET] Each button becomes <img src="assets/speaker-x.webp" loading="lazy"> -->
-        <div class="masonry" id="speaker-grid">
-          <button class="speaker" style="height:240px" data-name="Prof. Dr.-Ing. A. Yıldırım" data-role="Institut für Elektrische Anlagen"
-                  data-quote="Internationale Hochschulgruppen sind kein Beiwerk der Lehre — sie sind der Ort, an dem aus Fachwissen Verantwortung wird.">
-            <i class="fa-solid fa-user text-4xl"></i><span class="nm">Prof. Dr.-Ing. A. Yıldırım</span>
-          </button>
-          <button class="speaker" style="height:180px" data-name="Dr. M. Keskin" data-role="Sprachenzentrum RWTH"
-                  data-quote="Wer in einer zweiten Sprache schreibt, denkt zweimal. Das ist kein Nachteil — das ist ein Vorsprung.">
-            <i class="fa-solid fa-user text-4xl"></i><span class="nm">Dr. M. Keskin</span>
-          </button>
-          <button class="speaker" style="height:210px" data-name="Prof. Dr. E. Demir" data-role="Lehrstuhl für Soziologie"
-                  data-quote="Identität ist keine Herkunftsangabe. Sie ist das, was man gemeinsam baut.">
-            <i class="fa-solid fa-user text-4xl"></i><span class="nm">Prof. Dr. E. Demir</span>
-          </button>
-          <button class="speaker" style="height:200px" data-name="Dipl.-Ing. S. Aksoy" data-role="Alumni · Siemens Energy"
-                  data-quote="Mein erstes Netzwerk in Deutschland entstand auf einer Radtour, nicht in einem Bewerbungsgespräch.">
-            <i class="fa-solid fa-user text-4xl"></i><span class="nm">Dipl.-Ing. S. Aksoy</span>
-          </button>
-          <button class="speaker" style="height:250px" data-name="Prof. Dr. rer. nat. L. Öztürk" data-role="Institut für Werkstoffkunde"
-                  data-quote="Die besten Fragen in meinen Vorlesungen kamen von Studierenden, die zwei Kulturen gleichzeitig lesen konnten.">
-            <i class="fa-solid fa-user text-4xl"></i><span class="nm">Prof. Dr. L. Öztürk</span>
-          </button>
-          <button class="speaker" style="height:170px" data-name="M.Sc. B. Çelik" data-role="Doktorandin · RWTH ITA"
-                  data-quote="T.I.G.A. hat mir gezeigt, dass Promotion und Gemeinschaft sich nicht ausschließen.">
-            <i class="fa-solid fa-user text-4xl"></i><span class="nm">M.Sc. B. Çelik</span>
-          </button>
+      <article class="entry rise">
+        <div class="entry__when"><div class="entry__d">20 Jun</div><div class="entry__y">2026</div></div>
+        <div class="entry__node" aria-hidden="true"><i></i></div>
+        <div class="card">
+          <div>
+            <span class="tag"><i></i>Picnic</span>
+            <h3>Summer picnic in the Westpark</h3>
+            <p>
+              Ninety people, three long tables, and food from about a dozen
+              kitchens. The quietest possible way to meet forty new names in one
+              afternoon.
+            </p>
+            <div class="card__meta">
+              <span>Westpark, Aachen</span>
+              <span>~90 guests</span>
+            </div>
+          </div>
+          <div class="card__glyph" aria-hidden="true" data-par="0.045">
+            <!-- abstract 3D: spheres gathering -->
+            <svg viewBox="0 0 200 160" fill="none">
+              <ellipse cx="100" cy="132" rx="80" ry="14" fill="#0F1B2D" opacity=".05"/>
+              <circle cx="66"  cy="96" r="30" fill="url(#gSphere)"/>
+              <circle cx="124" cy="82" r="38" fill="url(#gNavySoft)"/>
+              <circle cx="124" cy="82" r="38" fill="url(#gSphere)" opacity=".35"/>
+              <circle cx="150" cy="114" r="18" fill="url(#gMist2)"/>
+              <ellipse cx="100" cy="126" rx="86" ry="20" stroke="#C7D4E2"/>
+              <circle cx="42" cy="118" r="5" fill="#FF0000" opacity=".75"/>
+            </svg>
+          </div>
         </div>
-      </div>
-    </div>
-  </section>
+      </article>
 
-  <!-- ===================================================================== -->
-  <!-- ACT 2: ACCREDITATION TRUST LAYER (minimal, lots of breathing room)    -->
-  <!-- ===================================================================== -->
-  <section id="trust" class="py-36 md:py-52 px-6 text-center border-t border-ink/10">
-    <div class="max-w-3xl mx-auto">
-
-      <!-- [ASSET] replace with the official badge: assets/rwth-badge.webp -->
-      <div class="badge-placeholder mx-auto reveal" role="img"
-           aria-label="Platzhalter: RWTH Aachen Akkreditierungs-Siegel">
-        <div class="text-center leading-tight">
-          <i class="fa-solid fa-certificate text-2xl block mb-2 text-brand"></i>
-          <span class="eyebrow text-[.55rem] block">RWTH Aachen</span>
-          <span class="text-[.6rem] font-semibold tracking-widest">AKKREDITIERT</span>
+      <article class="entry rise">
+        <div class="entry__when"><div class="entry__d">18 Apr</div><div class="entry__y">2026</div></div>
+        <div class="entry__node" aria-hidden="true"><i></i></div>
+        <div class="card">
+          <div>
+            <span class="tag"><i></i>Hike</span>
+            <h3>Spring walk through the Aachener Wald</h3>
+            <p>
+              A short route for first-time hikers — nine kilometres, one long
+              coffee stop, and a deliberate rule that nobody is asked what they
+              study until after the first hour.
+            </p>
+            <div class="card__meta">
+              <span>Aachener Wald</span>
+              <span>9 km · beginner friendly</span>
+            </div>
+          </div>
+          <div class="card__glyph" aria-hidden="true" data-par="0.045">
+            <!-- abstract 3D: torus / path loop -->
+            <svg viewBox="0 0 200 160" fill="none">
+              <ellipse cx="100" cy="134" rx="72" ry="12" fill="#0F1B2D" opacity=".05"/>
+              <ellipse cx="100" cy="84" rx="66" ry="30" stroke="url(#gNavySoft)" stroke-width="16"/>
+              <ellipse cx="100" cy="78" rx="66" ry="30" stroke="url(#gMist)" stroke-width="7" opacity=".9"/>
+              <ellipse cx="100" cy="84" rx="30" ry="13" stroke="#C7D4E2"/>
+              <circle cx="166" cy="84" r="6" fill="#FF0000" opacity=".8"/>
+            </svg>
+          </div>
         </div>
-      </div>
+      </article>
 
-      <p class="eyebrow text-ink/40 mt-14 mb-8 reveal">Vertrauen &amp; Anerkennung</p>
-
-      <blockquote class="font-display text-2xl md:text-4xl leading-snug text-ink reveal">
-        „T.I.G.A. verbindet, was an einer technischen Universität selten
-        zusammenkommt: fachliche Tiefe und echte Gemeinschaft."
-      </blockquote>
-
-      <figcaption class="mt-10 text-sm text-ink/60 reveal">
-        <span class="font-semibold text-ink">Prof. Dr.-Ing. H. Brandt</span><br />
-        Faculty Advisor · RWTH Aachen University
-      </figcaption>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- ACT 2: SPLIT CTA FOOTER                                               -->
-  <!-- ===================================================================== -->
-  <footer id="cta" class="pt-32 pb-16 px-6">
-    <!-- The medallion watermark stamps itself here at 5% opacity -->
-    <div id="cta-watermark" aria-hidden="true">
-      <img src="assets/tiga-logo.svg" alt="" loading="lazy" decoding="async" />
-    </div>
-
-    <div class="max-w-6xl mx-auto relative z-10">
-      <p class="eyebrow text-brand mb-7 reveal">Letzter Schritt</p>
-      <h2 class="font-display font-bold text-4xl md:text-6xl leading-[1.08] max-w-4xl reveal">
-        Deine Gemeinschaft wartet.<br />
-        <span class="text-ink/45">Welchen Weg wählst du?</span>
-      </h2>
-
-      <div class="mt-16 flex flex-wrap gap-5">
-        <button class="cta-btn cta-red">
-          <i class="fa-solid fa-person-biking block mb-5 text-2xl"></i>
-          Zur nächsten Radtour anmelden
-          <span class="block mt-3 text-xs font-body font-medium tracking-widest uppercase opacity-75">Act I · Draußen</span>
-        </button>
-        <button class="cta-btn cta-black">
-          <i class="fa-solid fa-lightbulb block mb-5 text-2xl"></i>
-          Ein Konferenz-Thema vorschlagen
-          <span class="block mt-3 text-xs font-body font-medium tracking-widest uppercase opacity-60">Act II · Akademie</span>
-        </button>
-      </div>
-
-      <div class="mt-24 pt-10 border-t border-ink/10 flex flex-wrap gap-6 justify-between items-center text-sm text-ink/55">
-        <p>© 2026 T.I.G.A. — Türkische Internationale Gemeinschaft Aachen e.V.</p>
-        <div class="flex gap-6">
-          <a href="#" class="hover:text-brand transition-colors" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-          <a href="#" class="hover:text-brand transition-colors" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-          <a href="#" class="hover:text-brand transition-colors">Impressum</a>
-          <a href="#" class="hover:text-brand transition-colors">Datenschutz</a>
+      <article class="entry rise">
+        <div class="entry__when"><div class="entry__d">24 Jan</div><div class="entry__y">2026</div></div>
+        <div class="entry__node" aria-hidden="true"><i></i></div>
+        <div class="card">
+          <div>
+            <span class="tag"><i></i>Culture</span>
+            <h3>Winter evening — music, tea, and a very long table</h3>
+            <p>
+              Our quietest event of the year and, every year, the fullest room.
+              Live saz, two hundred glasses of tea, and conversations that ran
+              past midnight.
+            </p>
+            <div class="card__meta">
+              <span>Aachen · city centre</span>
+              <span>Open to guests</span>
+            </div>
+          </div>
+          <div class="card__glyph" aria-hidden="true" data-par="0.045">
+            <!-- abstract 3D: nested rings -->
+            <svg viewBox="0 0 200 160" fill="none">
+              <ellipse cx="100" cy="136" rx="66" ry="11" fill="#0F1B2D" opacity=".05"/>
+              <circle cx="100" cy="78" r="52" fill="url(#gMist2)"/>
+              <circle cx="100" cy="78" r="52" stroke="#FFFFFF" stroke-opacity=".7"/>
+              <circle cx="100" cy="78" r="34" fill="url(#gNavySoft)" opacity=".55"/>
+              <circle cx="100" cy="78" r="17" fill="url(#gSphere)"/>
+              <circle cx="100" cy="78" r="66" stroke="#FF0000" stroke-opacity=".2" stroke-dasharray="3 9"/>
+            </svg>
+          </div>
         </div>
-      </div>
+      </article>
+
+      <article class="entry rise">
+        <div class="entry__when"><div class="entry__d">15 Nov</div><div class="entry__y">2025</div></div>
+        <div class="entry__node" aria-hidden="true"><i></i></div>
+        <div class="card">
+          <div>
+            <span class="tag"><i></i>Seminar</span>
+            <h3>Seminar series: arriving, staying, belonging</h3>
+            <p>
+              Three sessions on the unglamorous parts of student life — residence
+              registration, insurance, and the first working-student contract —
+              led by people who did it two years ago.
+            </p>
+            <div class="card__meta">
+              <span>RWTH campus</span>
+              <span>3 sessions · DE / EN</span>
+            </div>
+          </div>
+          <div class="card__glyph" aria-hidden="true" data-par="0.045">
+            <!-- abstract 3D: stepped blocks -->
+            <svg viewBox="0 0 200 160" fill="none">
+              <ellipse cx="100" cy="138" rx="76" ry="12" fill="#0F1B2D" opacity=".05"/>
+              <path d="M40 118 L74 136 L74 108 L40 90 Z" fill="url(#gNavy)" opacity=".5"/>
+              <path d="M108 118 L74 136 L74 108 L108 90 Z" fill="url(#gNavySoft)"/>
+              <path d="M74 72 L108 90 L74 108 L40 90 Z" fill="url(#gMist2)"/>
+              <path d="M92 96 L126 114 L126 86 L92 68 Z" fill="url(#gNavy)" opacity=".35"/>
+              <path d="M160 96 L126 114 L126 86 L160 68 Z" fill="url(#gNavySoft)" opacity=".8"/>
+              <path d="M126 50 L160 68 L126 86 L92 68 Z" fill="url(#gMist)"/>
+              <circle cx="126" cy="68" r="5" fill="#FF0000" opacity=".8"/>
+            </svg>
+          </div>
+        </div>
+      </article>
+
+      <article class="entry rise">
+        <div class="entry__when"><div class="entry__d">04 Oct</div><div class="entry__y">2025</div></div>
+        <div class="entry__node" aria-hidden="true"><i></i></div>
+        <div class="card">
+          <div>
+            <span class="tag"><i></i>Welcome</span>
+            <h3>First week: the welcome picnic</h3>
+            <p>
+              The first entry of the academic year. Everyone who wrote to us in
+              September came, and about thirty people who had heard about it that
+              morning came too.
+            </p>
+            <div class="card__meta">
+              <span>Aachen</span>
+              <span>Start of winter semester</span>
+            </div>
+          </div>
+          <div class="card__glyph" aria-hidden="true" data-par="0.045">
+            <!-- abstract 3D: cone / marker -->
+            <svg viewBox="0 0 200 160" fill="none">
+              <ellipse cx="100" cy="136" rx="60" ry="11" fill="#0F1B2D" opacity=".05"/>
+              <path d="M100 26 L142 122 L100 140 Z" fill="url(#gNavy)"/>
+              <path d="M100 26 L58 122 L100 140 Z" fill="url(#gNavySoft)"/>
+              <ellipse cx="100" cy="122" rx="42" ry="18" fill="url(#gMist)" opacity=".55"/>
+              <circle cx="100" cy="26" r="6" fill="#FF0000" opacity=".85"/>
+              <ellipse cx="100" cy="122" rx="60" ry="26" stroke="#C7D4E2" stroke-dasharray="3 8"/>
+            </svg>
+          </div>
+        </div>
+      </article>
     </div>
-  </footer>
-</div>
-
-
-<!-- Speaker quote modal ---------------------------------------------------- -->
-<div id="quote-modal" role="dialog" aria-modal="true" aria-labelledby="qm-name">
-  <div class="box relative">
-    <button id="qm-close" class="absolute top-4 right-5 text-2xl text-ink/40 hover:text-ink bg-transparent border-0 cursor-pointer" aria-label="Schließen">&times;</button>
-    <i class="fa-solid fa-quote-left text-brand text-3xl"></i>
-    <blockquote id="qm-quote" class="font-display text-xl md:text-2xl leading-snug mt-6"></blockquote>
-    <p class="mt-8 font-semibold" id="qm-name"></p>
-    <p class="text-sm text-ink/55" id="qm-role"></p>
   </div>
-</div>
+</section>
 
+<!-- ═══════════════════════ IMMERSIVE MEDIA BAND ═════════════════════════════ -->
+<section class="immersive">
+  <div class="immersive__art" aria-hidden="true">
+    <svg class="m1" viewBox="0 0 1500 760" fill="none" data-par="-0.06">
+      <ellipse cx="750" cy="410" rx="660" ry="210" stroke="#4E6D92" stroke-opacity=".35"/>
+      <ellipse cx="750" cy="410" rx="500" ry="160" stroke="#4E6D92" stroke-opacity=".26"/>
+      <ellipse cx="750" cy="410" rx="340" ry="110" stroke="#4E6D92" stroke-opacity=".18"/>
+      <ellipse cx="750" cy="410" rx="800" ry="255" stroke="#FF0000" stroke-opacity=".13" stroke-dasharray="4 12"/>
+      <circle cx="252" cy="196" r="64" fill="url(#gSphereDark)" opacity=".9"/>
+      <circle cx="1268" cy="574" r="44" fill="url(#gSphereDark)" opacity=".8"/>
+      <path d="M1180 150 L1246 188 L1180 226 L1114 188 Z" fill="#24405F" opacity=".7"/>
+      <path d="M1114 188 L1180 226 L1180 300 L1114 262 Z" fill="#1A3049" opacity=".7"/>
+      <path d="M1246 188 L1180 226 L1180 300 L1246 262 Z" fill="#12253A" opacity=".7"/>
+      <path d="M300 560 L360 594 L300 628 L240 594 Z" fill="#24405F" opacity=".5"/>
+    </svg>
+  </div>
 
-<!-- #########################################################################
-     MAIN SCRIPT — GSAP timelines and interactions.
-     Runs on window load. This is the only script on the page.
-     ######################################################################### -->
+  <div class="wrap immersive__in">
+    <div class="narrow">
+      <p class="kicker rise">In one line</p>
+      <p class="serif-quote rise" style="--d:.08s">
+        “Belonging is not an event. It is the sum of small,
+        repeated invitations — and of showing up when you said you would.”
+      </p>
+      <p class="immersive__by rise" style="--d:.16s">The T.I.G.A. board</p>
+      <div class="immersive__cta rise" style="--d:.24s">
+        <a class="btn btn--onDark" href="#activities">See what we do</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════ ACTIVITIES ═══════════════════════════════════ -->
+<section class="band" id="activities">
+  <div class="wrap">
+    <div class="journal__head">
+      <div>
+        <p class="kicker rise">Activities</p>
+        <h2 class="rise" style="--d:.06s">Four things we do, all year.</h2>
+      </div>
+      <p class="dek rise" style="--d:.12s">
+        Every format is open to non-members. Come once, decide later.
+      </p>
+    </div>
+
+    <div class="acts">
+      <article class="act rise">
+        <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <ellipse cx="60" cy="102" rx="42" ry="8" fill="#0F1B2D" opacity=".05"/>
+          <path d="M30 96 L58 34 L86 96 Z" fill="url(#gNavySoft)"/>
+          <path d="M58 34 L86 96 L72 96 Z" fill="url(#gNavy)" opacity=".6"/>
+          <path d="M12 96 L36 60 L60 96 Z" fill="url(#gMist2)"/>
+          <circle cx="58" cy="34" r="4" fill="#FF0000" opacity=".85"/>
+        </svg>
+        <h4>Hikes</h4>
+        <p>Eifel ridges, the Aachener Wald and the Dutch border trails — routes for every fitness level, always travelled as a group.</p>
+        <div class="act__foot">Monthly · 9–20 km</div>
+      </article>
+
+      <article class="act rise" style="--d:.07s">
+        <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <ellipse cx="60" cy="100" rx="44" ry="9" fill="#0F1B2D" opacity=".05"/>
+          <circle cx="44" cy="68" r="22" fill="url(#gSphere)"/>
+          <circle cx="76" cy="58" r="28" fill="url(#gNavySoft)"/>
+          <circle cx="76" cy="58" r="28" fill="url(#gSphere)" opacity=".3"/>
+          <ellipse cx="60" cy="92" rx="48" ry="12" stroke="#C7D4E2"/>
+          <circle cx="26" cy="88" r="4" fill="#FF0000" opacity=".8"/>
+        </svg>
+        <h4>Picnics</h4>
+        <p>Long tables in the Westpark and the Lousberg. Bring something from your kitchen; leave with a table full of new names.</p>
+        <div class="act__foot">Spring &amp; summer</div>
+      </article>
+
+      <article class="act rise" style="--d:.14s">
+        <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <ellipse cx="60" cy="102" rx="42" ry="8" fill="#0F1B2D" opacity=".05"/>
+          <path d="M24 84 L48 97 L48 73 L24 60 Z" fill="url(#gNavy)" opacity=".5"/>
+          <path d="M72 84 L48 97 L48 73 L72 60 Z" fill="url(#gNavySoft)"/>
+          <path d="M48 47 L72 60 L48 73 L24 60 Z" fill="url(#gMist2)"/>
+          <path d="M62 68 L86 81 L86 57 L62 44 Z" fill="url(#gNavy)" opacity=".35"/>
+          <path d="M110 68 L86 81 L86 57 L110 44 Z" fill="url(#gNavySoft)" opacity=".75"/>
+          <path d="M86 31 L110 44 L86 57 L62 44 Z" fill="url(#gMist)"/>
+          <circle cx="86" cy="44" r="4" fill="#FF0000" opacity=".85"/>
+        </svg>
+        <h4>Seminars</h4>
+        <p>Practical sessions on paperwork, language, internships and life after graduation — held on campus, in German and English.</p>
+        <div class="act__foot">Semester programme</div>
+      </article>
+
+      <article class="act rise" style="--d:.21s">
+        <svg viewBox="0 0 120 120" fill="none" aria-hidden="true">
+          <ellipse cx="60" cy="102" rx="40" ry="8" fill="#0F1B2D" opacity=".05"/>
+          <circle cx="60" cy="58" r="36" fill="url(#gMist2)"/>
+          <circle cx="60" cy="58" r="36" stroke="#FFFFFF" stroke-opacity=".7"/>
+          <circle cx="60" cy="58" r="23" fill="url(#gNavySoft)" opacity=".5"/>
+          <circle cx="60" cy="58" r="11" fill="url(#gSphere)"/>
+          <circle cx="60" cy="58" r="46" stroke="#FF0000" stroke-opacity=".22" stroke-dasharray="3 9"/>
+        </svg>
+        <h4>Culture &amp; exchange</h4>
+        <p>Music evenings, film nights, city walks and shared holidays — the parts of two cultures that are best explained in person.</p>
+        <div class="act__foot">Year-round</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════ JOIN ══════════════════════════════════════ -->
+<section class="join band band--tight" id="join">
+  <div class="wrap">
+    <div class="join__box rise">
+      <div class="join__art" aria-hidden="true" data-par="0.04">
+        <svg viewBox="0 0 260 260" fill="none">
+          <circle cx="150" cy="120" r="70" fill="url(#gSphere)" opacity=".6"/>
+          <ellipse cx="150" cy="130" rx="112" ry="40" stroke="#C7D4E2"/>
+          <ellipse cx="150" cy="130" rx="112" ry="40" stroke="#FF0000" stroke-opacity=".18" stroke-dasharray="3 9"/>
+          <path d="M60 176 L96 196 L60 216 L24 196 Z" fill="url(#gMist2)"/>
+        </svg>
+      </div>
+
+      <div class="narrow narrow--center" style="position:relative; z-index:2">
+        <p class="kicker rise">Membership</p>
+        <h2 class="rise" style="--d:.06s">Join at any point in the year.</h2>
+        <p class="lede rise" style="--d:.12s; margin-top:1.4rem">
+          Membership is free for students at RWTH Aachen and FH Aachen, and
+          there is no application to write. Send one message, come to one event,
+          and decide from there.
+        </p>
+        <div class="join__cta rise" style="--d:.18s">
+          <!-- [CONTENT] real address / real form link -->
+          <a class="btn btn--primary" href="mailto:info@tiga-aachen.de?subject=Membership"><span class="btn__dot"></span>Write to the board</a>
+          <a class="btn btn--ghost" href="#journal">See the next event</a>
+        </div>
+        <p class="join__fine rise" style="--d:.24s">
+          Usually answered within two days · German, English and Turkish
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ═════════════════════════════ FOOTER ═════════════════════════════════════ -->
+<footer class="ftr" id="contact">
+  <img class="ftr__mark" src="assets/tiga-logo.svg" alt="" aria-hidden="true" />
+  <div class="wrap">
+    <div class="ftr__grid">
+      <div class="ftr__brand">
+        <a class="brand" href="#top">
+          <img class="brand__mark" src="assets/tiga-logo.svg" alt="" aria-hidden="true" />
+          <span class="brand__txt">
+            <span class="brand__name">T.I.G.A.</span>
+            <span class="brand__sub">Aachen</span>
+          </span>
+        </a>
+        <p>
+          Türkisch-International Gemeinschaft Aachen — an accredited student
+          community at RWTH Aachen. Hikes, picnics, seminars and steady exchange.
+        </p>
+      </div>
+
+      <div>
+        <h5>Sections</h5>
+        <ul>
+          <li><a href="#story">Our story</a></li>
+          <li><a href="#journal">Journal</a></li>
+          <li><a href="#activities">Activities</a></li>
+          <li><a href="#join">Membership</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5>Contact</h5>
+        <!-- [CONTENT] real address, real handles -->
+        <ul>
+          <li><a href="mailto:info@tiga-aachen.de">info@tiga-aachen.de</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li>RWTH Aachen<br/>Templergraben 55<br/>52062 Aachen</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ftr__base">
+      <span>© <span id="yr">2026</span> Türkisch-International Gemeinschaft Aachen</span>
+      <span>Imprint · Privacy</span>
+    </div>
+  </div>
+</footer>
+
 <script>
-window.addEventListener('load', function () {
-  gsap.registerPlugin(ScrollTrigger);
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  const T        = window.TIGA;
-  const isMobile = window.matchMedia('(max-width: 767px)').matches;
-  const reduced  = T.reduced;
+  /* ── year ───────────────────────────────────────────────────────────── */
+  var yr = document.getElementById("yr");
+  if (yr) yr.textContent = new Date().getFullYear();
 
-  // The logo that drops in during the transition and parks in the corner.
-  const stage = document.getElementById('medallion-stage');
+  /* ── header state ───────────────────────────────────────────────────── */
+  var hdr = document.getElementById("hdr");
 
-  /* =======================================================================
-     1. LOGO FALLBACK
-     If assets/tiga-logo.svg ever goes missing, show a placeholder disc
-     instead of a broken image icon.
-     ======================================================================= */
-  (function initLogo() {
-    const slot = document.getElementById('logo-slot');
-    const img  = slot.querySelector('img');
-    const ph   = slot.querySelector('.placeholder-logo');
-    const showPlaceholder = () => { img.style.display = 'none'; ph.classList.remove('hidden'); };
-    img.addEventListener('error', showPlaceholder);
-    if (img.complete && img.naturalWidth === 0) showPlaceholder();
-  })();
+  /* ── hub & spoke overlay ────────────────────────────────────────────── */
+  var hub      = document.getElementById("hub"),
+      hubOpen  = document.getElementById("hubOpen"),
+      hubClose = document.getElementById("hubClose"),
+      lastFocus = null;
 
-  /* =======================================================================
-     2. HERO — kinetic typography
-     Every character becomes its own <span> so GSAP can stagger them in.
-     ======================================================================= */
-  (function initHero() {
-    document.querySelectorAll('[data-kinetic]').forEach(function (el) {
-      const chars = el.textContent.trim().split('');
-      el.textContent = '';
-      chars.forEach(function (ch) {
-        const s = document.createElement('span');
-        s.textContent = ch === ' ' ? ' ' : ch;
-        el.appendChild(s);
-      });
-    });
-
-    const letters = document.querySelectorAll('[data-kinetic] span');
-    const intro   = ['#logo-slot', '#hero-eyebrow', '#hero-sub', '#hero-tagline'];
-
-    // Hide from JS, not from CSS, and only ever animate back to 1. Nothing
-    // else on the page touches the opacity of these elements — that clash is
-    // what previously made the hero fade itself out.
-    gsap.set(intro, { opacity: 0 });
-
-    gsap.timeline({ defaults: { ease: 'power4.out' } })
-      .to('#logo-slot',     { opacity: 1, duration: .9 })
-      .to('#hero-eyebrow',  { opacity: 1, duration: .8 }, '-=.5')
-      .from(letters, {
-        yPercent: 118, rotateX: -75, opacity: 0,
-        duration: 1.25, stagger: 0.055,
-      }, '-=.4')
-      .to('#hero-sub',      { opacity: 1, duration: .9 }, '-=.7')
-      .to('#hero-tagline',  { opacity: 1, duration: .9 }, '-=.65');
-
-    // The hero has NO idle float, NO pointer parallax and NO scroll-out fade.
-    // Once the entrance has played it stays exactly where it is and simply
-    // scrolls off the top like any normal section.
-
-    // Scroll cue → jump to the teaser
-    document.getElementById('scroll-cue').addEventListener('click', function () {
-      document.getElementById('teaser').scrollIntoView({ behavior: 'smooth' });
-    });
-  })();
-
-  /* =======================================================================
-     3. CREDIBILITY STRIP — clone the chip group for a seamless marquee
-     ======================================================================= */
-  (function initMarquee() {
-    const group = document.querySelector('[data-marquee-group]');
-    document.getElementById('marquee-clone').innerHTML = group.innerHTML;
-  })();
-
-  /* =======================================================================
-     4. BACKGROUND SHIFT — red-charged black → cold, stark black
-     ======================================================================= */
-  (function initBackgroundShift() {
-    gsap.to('#bm-bg-cool', {
-      opacity: 1, ease: 'none',
-      scrollTrigger: {
-        trigger: '#teaser',
-        start: 'top 85%',
-        end: 'bottom 40%',
-        scrub: true,
-      },
-    });
-  })();
-
-  /* =======================================================================
-     5. GENERIC ENTRANCE REVEALS  (.reveal)
-     ======================================================================= */
-  (function initReveals() {
-    gsap.utils.toArray('.reveal').forEach(function (el) {
-      gsap.to(el, {
-        opacity: 1, y: 0, duration: 1, ease: 'power3.out',
-        scrollTrigger: { trigger: el, start: 'top 88%' },
-      });
-    });
-
-    // Collage tiles stagger in
-    gsap.from('#collage .collage-tile', {
-      opacity: 0, y: 60, scale: .94, duration: 1, stagger: .1, ease: 'power3.out',
-      scrollTrigger: { trigger: '#collage', start: 'top 80%' },
-    });
-  })();
-
-  /* =======================================================================
-     6. THE LOGO TRANSITION  ★ the centrepiece ★
-     One scrubbed timeline pinned for 2.5 viewport heights. The logo only
-     ever MOVES — it drops in, holds, then slides into the corner. There is
-     no rotation, no spin and no flip anywhere in this sequence.
-     ======================================================================= */
-  (function initLogoTransition() {
-    // Where the logo parks. Recomputed on every ScrollTrigger.refresh()
-    // (invalidateOnRefresh) so it survives window resizes and rotations.
-    const cssVar = (n) => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(n));
-    const slotX = () => -(window.innerWidth  / 2) + cssVar('--slot-inset-x');
-    const slotY = () => -(window.innerHeight / 2) + cssVar('--slot-inset-y');
-    const slotScale = () => (isMobile ? 70 : 104) / stage.offsetWidth;
-
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: '#transition',
-        start: 'top top',
-        end: () => '+=' + window.innerHeight * 2.5,
-        pin: '#scene',
-        scrub: 1,
-        anticipatePin: 1,
-        invalidateOnRefresh: true,
-        onUpdate: (self) => {
-          // The logo becomes a real nav anchor only once it has parked
-          stage.classList.toggle('is-slotted', self.progress > 0.84);
-          document.getElementById('anchor-nav').classList.toggle('is-on', self.progress > 0.88);
-        },
-      },
-    });
-
-    // ── BEAT 0 — hint out, backdrop zooms in with a parallax blur ─────────
-    tl.to('#trans-hint', { opacity: 0, duration: .4 }, 0)
-      .fromTo('#scene-bg',
-        { scale: 1, filter: 'blur(0px)' },
-        { scale: 1.45, filter: 'blur(16px)', ease: 'power1.in', duration: 2.6 }, 0)
-      // Act 1's fixed background fades out behind the scene
-      .to('#bm-bg, #bm-bg-cool', { opacity: 0, duration: 1.2 }, 0);
-
-    // ── BEAT 1 — the logo DROPS in and bounces hard into centre ───────────
-    tl.fromTo(stage,
-      { y: () => -window.innerHeight * 0.85, scale: 1, opacity: 0 },
-      { y: 0, opacity: 1, duration: 2.4, ease: 'bounce.out' }, 0.4);
-
-    // ── BEAT 2 — it holds still while the Act 2 title comes up under it ───
-    tl.fromTo('#medallion-caption',
-        { opacity: 0, y: 26 },
-        { opacity: 1, y: 0, duration: .9, ease: 'power2.out' }, 3.0)
-      .to('#medallion-caption', { opacity: 0, duration: .6, ease: 'power2.in' }, 4.3);
-
-    // ── BEAT 3 — shrink and SLOT into the top-left corner ─────────────────
-    tl.to(stage, {
-      x: slotX, y: slotY, scale: slotScale,
-      duration: 1.6, ease: 'power3.inOut',
-    }, 4.3);
-
-    // ── BEAT 4 — curtains split, Act 2 is revealed ───────────────────────
-    tl.to('#curtain-top',    { yPercent: -100, duration: 1.8, ease: 'power3.inOut' }, 4.7)
-      .to('#curtain-bottom', { yPercent:  100, duration: 1.8, ease: 'power3.inOut' }, 4.7)
-      .from('#act2-reveal h2', { y: 70, opacity: 0, duration: 1.2, ease: 'power3.out' }, 5.4)
-      .from('#act2-reveal p',  { y: 40, opacity: 0, duration: 1.2, stagger: .15, ease: 'power3.out' }, 5.6)
-      .to('#anchor-nav', { opacity: 1, x: 0, duration: .8, ease: 'power2.out' }, 5.7);
-
-    // Clicking the parked logo returns you to the top of the page
-    stage.addEventListener('click', function () {
-      if (!stage.classList.contains('is-slotted')) return;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  })();
-
-  /* =======================================================================
-     7. CONFERENCE CAROUSEL — arrows, entrance, pointer-driven 3D tilt
-     ======================================================================= */
-  (function initCarousel() {
-    const rail = document.getElementById('conf-rail');
-    const step = () => rail.querySelector('.conf-card').offsetWidth + 28;
-
-    document.getElementById('rail-next').addEventListener('click', () => rail.scrollBy({ left:  step(), behavior: 'smooth' }));
-    document.getElementById('rail-prev').addEventListener('click', () => rail.scrollBy({ left: -step(), behavior: 'smooth' }));
-
-    gsap.from('.conf-card', {
-      opacity: 0, y: 80, rotateY: -14, duration: 1, stagger: .13, ease: 'power3.out',
-      scrollTrigger: { trigger: '#conf-rail', start: 'top 82%' },
-    });
-
-    // 3D tilt that follows the cursor (desktop only — pointer required)
-    if (!isMobile && !reduced) {
-      document.querySelectorAll('[data-tilt]').forEach(function (card) {
-        card.addEventListener('mousemove', function (e) {
-          const r = card.getBoundingClientRect();
-          const px = (e.clientX - r.left) / r.width  - .5;
-          const py = (e.clientY - r.top)  / r.height - .5;
-          gsap.to(card, {
-            rotateY: px * 13, rotateX: -py * 11, y: -8,
-            duration: .5, ease: 'power2.out', transformPerspective: 1200,
-          });
-        });
-        card.addEventListener('mouseleave', function () {
-          gsap.to(card, { rotateY: 0, rotateX: 0, y: 0, duration: .7, ease: 'power3.out' });
-        });
-      });
-    }
-  })();
-
-  /* =======================================================================
-     8. DUAL PILLAR — auto-scrolling timeline (pauses on hover) + parallax
-     ======================================================================= */
-  (function initDualPillar() {
-    const track = document.getElementById('tl-track');
-    const group = document.getElementById('tl-group');
-
-    // Duplicate the list once → a -50% loop is perfectly seamless
-    track.appendChild(group.cloneNode(true));
-
-    const loop = gsap.to(track, { yPercent: -50, duration: 34, ease: 'none', repeat: -1 });
-    if (reduced) loop.pause(0);
-
-    // Hover pauses the scroll
-    const vp = document.getElementById('tl-viewport');
-    vp.addEventListener('mouseenter', () => loop.pause());
-    vp.addEventListener('mouseleave', () => { if (!reduced) loop.resume(); });
-
-    // Only run the loop while the section is on screen (saves battery)
-    ScrollTrigger.create({
-      trigger: '#rueckblick',
-      start: 'top bottom', end: 'bottom top',
-      onEnter:     () => { if (!reduced) loop.resume(); },
-      onEnterBack: () => { if (!reduced) loop.resume(); },
-      onLeave:     () => loop.pause(),
-      onLeaveBack: () => loop.pause(),
-    });
-
-    // Opposing parallax between the two pillars
-    if (!isMobile && !reduced) {
-      gsap.utils.toArray('[data-parallax]').forEach(function (el) {
-        gsap.to(el, {
-          y: parseFloat(el.dataset.parallax), ease: 'none',
-          scrollTrigger: { trigger: '#rueckblick', start: 'top bottom', end: 'bottom top', scrub: true },
-        });
-      });
-    }
-
-    // Masonry entrance
-    gsap.from('.speaker', {
-      opacity: 0, y: 50, duration: .8, stagger: .07, ease: 'power3.out',
-      scrollTrigger: { trigger: '#speaker-grid', start: 'top 85%' },
-    });
-  })();
-
-  /* =======================================================================
-     9. SPEAKER QUOTE MODAL
-     ======================================================================= */
-  (function initQuoteModal() {
-    const modal = document.getElementById('quote-modal');
-    const open = function (btn) {
-      document.getElementById('qm-quote').textContent = '„' + btn.dataset.quote + '"';
-      document.getElementById('qm-name').textContent  = btn.dataset.name;
-      document.getElementById('qm-role').textContent  = btn.dataset.role;
-      modal.classList.add('is-open');
-      gsap.fromTo(modal.querySelector('.box'),
-        { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: .5, ease: 'power3.out' });
-    };
-    const close = () => modal.classList.remove('is-open');
-
-    document.querySelectorAll('.speaker').forEach((b) => b.addEventListener('click', () => open(b)));
-    document.getElementById('qm-close').addEventListener('click', close);
-    modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
-  })();
-
-  /* =======================================================================
-     10. CTA FOOTER — the logo floats in and stamps the page as a watermark
-     ======================================================================= */
-  (function initFooter() {
-    gsap.fromTo('#cta-watermark',
-      { opacity: 0, scale: .6, x: 240, y: 240, rotate: -25 },
-      {
-        opacity: .05, scale: 1, x: 0, y: 0, rotate: 0,
-        duration: 1.6, ease: 'power3.out',
-        scrollTrigger: { trigger: '#cta', start: 'top 70%' },
-      });
-
-    gsap.from('.cta-btn', {
-      opacity: 0, y: 70, duration: .9, stagger: .12, ease: 'power3.out',
-      scrollTrigger: { trigger: '.cta-btn', start: 'top 88%' },
-    });
-  })();
-
-  /* =======================================================================
-     11. HOUSEKEEPING
-     ======================================================================= */
-  // Recalculate all trigger positions once webfonts/icons have settled
-  if (document.fonts && document.fonts.ready) {
-    document.fonts.ready.then(() => ScrollTrigger.refresh());
+  function openHub(){
+    lastFocus = document.activeElement;
+    hub.classList.add("is-open");
+    hub.setAttribute("aria-hidden","false");
+    hubOpen.setAttribute("aria-expanded","true");
+    document.body.classList.add("is-locked");
+    window.setTimeout(function(){ hubClose.focus(); }, 60);
   }
-  // Rotating a phone changes every measurement — refresh, debounced by GSAP
-  window.addEventListener('orientationchange', () => setTimeout(() => ScrollTrigger.refresh(), 350));
+  function closeHub(){
+    hub.classList.remove("is-open");
+    hub.setAttribute("aria-hidden","true");
+    hubOpen.setAttribute("aria-expanded","false");
+    document.body.classList.remove("is-locked");
+    if (lastFocus) lastFocus.focus();
+  }
 
-  console.log('[TIGA] ready');
-});
+  hubOpen.addEventListener("click", openHub);
+  hubClose.addEventListener("click", closeHub);
+  hub.addEventListener("click", function(e){
+    if (e.target.closest("[data-close]") || e.target === hub) closeHub();
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && hub.classList.contains("is-open")) closeHub();
+    /* keep tab focus inside the overlay while it is open */
+    if (e.key === "Tab" && hub.classList.contains("is-open")){
+      var f = hub.querySelectorAll("a[href], button");
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first){ e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last){ e.preventDefault(); first.focus(); }
+    }
+  });
+
+  /* ── fade-ups ───────────────────────────────────────────────────────── */
+  var rises = document.querySelectorAll(".rise");
+  if (reduced || !("IntersectionObserver" in window)){
+    Array.prototype.forEach.call(rises, function(el){ el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+      });
+    }, { rootMargin: "0px 0px -12% 0px", threshold: 0.08 });
+    Array.prototype.forEach.call(rises, function(el){ io.observe(el); });
+  }
+
+  /* ── slow parallax ──────────────────────────────────────────────────── */
+  var layers = [].slice.call(document.querySelectorAll("[data-par]")).map(function(el){
+    return { el: el, f: parseFloat(el.getAttribute("data-par")) || 0, cur: 0, tgt: 0 };
+  });
+
+  var ticking = false;
+
+  function measure(){
+    var vh = window.innerHeight;
+    for (var i = 0; i < layers.length; i++){
+      var L = layers[i], r = L.el.getBoundingClientRect();
+      /* distance of the element's centre from the viewport centre.
+         r.top already carries the offset we applied last frame, so take it
+         back out first — otherwise each frame feeds into the next. */
+      L.tgt = ((r.top - L.cur + r.height / 2) - vh / 2) * L.f;
+    }
+  }
+
+  function frame(){
+    var moving = false;
+    for (var i = 0; i < layers.length; i++){
+      var L = layers[i];
+      L.cur += (L.tgt - L.cur) * 0.075;            /* slow, calm easing */
+      if (Math.abs(L.tgt - L.cur) > 0.08) moving = true;
+      L.el.style.setProperty("--py", L.cur.toFixed(2) + "px");
+    }
+    if (moving) { requestAnimationFrame(frame); } else { ticking = false; }
+  }
+
+  function onScroll(){
+    if (hdr) hdr.classList.toggle("is-stuck", window.scrollY > 24);
+    if (reduced) return;
+    measure();
+    if (!ticking){ ticking = true; requestAnimationFrame(frame); }
+  }
+
+  if (!reduced){
+    /* the hero art keeps its own centring transform — parallax it via a wrapper */
+    measure();
+    for (var i = 0; i < layers.length; i++){ layers[i].cur = layers[i].tgt; }
+    frame();
+  }
+  window.addEventListener("scroll", onScroll, { passive:true });
+  window.addEventListener("resize", onScroll);
+  onScroll();
+})();
 </script>
 
 </body>
